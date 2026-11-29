@@ -51,4 +51,79 @@ in
     '';
     inherit (prev.r2modman) meta;
   };
+
+  # Electron 43.7+/44.4+/45 passes `details.frame === undefined` for Web Worker
+  # requests in `webRequest.onBeforeRequest`, causing Obsidian's `app://` handler
+  # to throw `TypeError: Cannot read properties of undefined (reading 'origin')`
+  # and stall `worker.js` (breaking MetadataCache indexing and `renameFile`).
+  obsidian = final.symlinkJoin {
+    name = "${prev.obsidian.pname}-${prev.obsidian.version}";
+    paths = [ prev.obsidian ];
+    nativeBuildInputs = [ final.asar ];
+    postBuild = ''
+      if [ -L "$out/bin" ]; then
+        rm "$out/bin"
+        mkdir -p "$out/bin"
+        ln -s "${prev.obsidian}/bin/obsidian-cli" "$out/bin/obsidian-cli"
+      else
+        rm "$out/bin/obsidian"
+      fi
+      substitute "${prev.obsidian}/bin/obsidian" "$out/bin/obsidian" \
+        --replace-fail "${prev.obsidian}" "$out"
+      chmod +x "$out/bin/obsidian"
+
+      if [ -L "$out/share" ]; then
+        rm "$out/share"
+        mkdir -p "$out/share"
+        for item in "${prev.obsidian}"/share/*; do
+          name="$(basename "$item")"
+          if [ "$name" != "obsidian" ]; then
+            ln -s "$item" "$out/share/$name"
+          fi
+        done
+      else
+        rm -rf "$out/share/obsidian"
+      fi
+      mkdir -p "$out/share/obsidian"
+
+      # Copy obsidian.asar as a regular file; Electron 45 fails with EINVAL on a symlink.
+      cp "${prev.obsidian}/share/obsidian/obsidian.asar" "$out/share/obsidian/obsidian.asar"
+
+      asar extract "${prev.obsidian}/share/obsidian/app.asar" app-src
+      patch_js="$(cat <<'EOF'
+      remote.initialize();
+
+      // Workaround for Electron 43.7+/44.4+/45: Web Worker requests arrive in
+      // webRequest.onBeforeRequest with details.frame === undefined.
+      app.whenReady().then(() => {
+        const webRequest = electron.session.defaultSession.webRequest;
+        const origOnBeforeRequest = webRequest.onBeforeRequest.bind(webRequest);
+        webRequest.onBeforeRequest = function (...args) {
+          const listenerIdx = typeof args[0] === "function" ? 0 : 1;
+          const listener = args[listenerIdx];
+          if (typeof listener === "function") {
+            args[listenerIdx] = (details, callback) => {
+              if (!details.frame) {
+                return listener(
+                  Object.create(details, {
+                    frame: { value: { origin: details.initiatorOrigin || "null", top: null }, enumerable: true },
+                  }),
+                  callback
+                );
+              }
+              return listener(details, callback);
+            };
+          }
+          return origOnBeforeRequest(...args);
+        };
+      });
+      EOF
+      )"
+      substituteInPlace app-src/main.js \
+        --replace-fail "remote.initialize();" "$patch_js"
+      asar pack app-src "$out/share/obsidian/app.asar"
+      chmod 444 "$out/share/obsidian/app.asar" "$out/share/obsidian/obsidian.asar"
+    '';
+    inherit (prev.obsidian) meta passthru;
+  };
 }
