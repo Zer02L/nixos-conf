@@ -25,6 +25,7 @@
                 # Настройки для интерактивного ввода пароля руками при установке:
                 settings = {
                   allowDiscards = true;
+                  bypassWorkqueues = true;
                   # keyFile = "/tmp/secret.key"; # Закомментировано для ручного ввода пароля
                 };
                 content = {
