@@ -48,6 +48,7 @@ let
       lib.makeBinPath [
         pkgs.git
         pkgs.gnugrep
+        pkgs.gnused
         pkgs.gawk
       ]
     }:$PATH"
@@ -122,6 +123,35 @@ let
       echo -e "\033[0;33m(Для разового пропуска: GIT_SECRETS_SKIP=1 git commit, либо git config hooks.secret-scan false для репозитория)\033[0m"
       exit 1
     fi
+
+    # 3. Защита от appimageTools.wrapType2 для Tauri/WebKitGTK (только внутри nixos-conf)
+    if [ -z "$SKIP_NIX_APPIMAGE_GUARD" ] && [ -n "$REPO_ROOT" ] && [ -f "$REPO_ROOT/pkgs/mkTauriAppImage.nix" ]; then
+      FOUND_BAD_APPIMAGE=0
+      while IFS= read -r staged_nix; do
+        [ -z "$staged_nix" ] && continue
+        [[ "$staged_nix" =~ ^(pkgs|modules)/.*\.nix$ ]] || continue
+        [ "$staged_nix" = "pkgs/mkTauriAppImage.nix" ] && continue
+
+        STAGED_BLOB=$(git show ":$staged_nix" 2>/dev/null | sed 's/#.*//' || true)
+        if printf '%s\n' "$STAGED_BLOB" | grep -q 'appimageTools\.wrapType2'; then
+          if printf '%s\n' "$STAGED_BLOB" | grep -q 'postExtract'; then
+            echo -e "\n\033[0;31m[ERROR] $staged_nix использует appimageTools.wrapType2 вместе с postExtract (мёртвый код — wrapType2 игнорирует appimageContents).\033[0m"
+            FOUND_BAD_APPIMAGE=1
+          fi
+          if printf '%s\n' "$STAGED_BLOB" | grep -Eq 'webkit|libayatana-appindicator|GIO_EXTRA_MODULES|libgpg-error'; then
+            echo -e "\n\033[0;31m[ERROR] $staged_nix похож на Tauri/WebKitGTK AppImage с appimageTools.wrapType2 — используйте mkTauriAppImage (см. pkgs/AGENTS.md).\033[0m"
+            FOUND_BAD_APPIMAGE=1
+          fi
+        fi
+      done < <(git diff --cached --name-only --diff-filter=ACM)
+
+      if [ "$FOUND_BAD_APPIMAGE" -eq 1 ]; then
+        echo -e "\n\033[1;31m[BLOCK] Коммит заблокирован: Tauri/WebKitGTK AppImage должны собираться через pkgs/mkTauriAppImage.nix.\033[0m"
+        echo -e "\033[0;33m(Для разового пропуска: SKIP_NIX_APPIMAGE_GUARD=1 git commit)\033[0m"
+        exit 1
+      fi
+    fi
+
     exit 0
   '';
 

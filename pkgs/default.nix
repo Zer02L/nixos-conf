@@ -10,6 +10,7 @@ in
   t3-cli-nightly = final.callPackage ./t3-cli.nix { inherit sources; sourceKey = "t3-cli-nightly"; };
   omp = final.callPackage ./omp.nix { inherit sources; };
   amethyst-mod-manager = final.callPackage ./amethyst-mod-manager.nix { inherit sources; };
+  mkTauriAppImage = final.callPackage ./mkTauriAppImage.nix { };
   antigravity-manager = final.callPackage ./antigravity-manager.nix { inherit sources; };
   # Prebuilt binaries — nixpkgs versions fail to build in this rev (zstd-sys / aws-lc-sys)
   protonup-rs = final.callPackage ./protonup-rs.nix { inherit sources; };

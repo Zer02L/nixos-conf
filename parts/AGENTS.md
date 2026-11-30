@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Flake-parts modules that define top-level flake outputs — `nixosConfigurations`, `homeConfigurations`, `nixosModules`, `homeManagerModules`, `devShells`, `formatter`. Каждый файл отвечает за один слой outputs.
+Flake-parts modules that define top-level flake outputs — `nixosConfigurations`, `homeConfigurations`, `packages`, `checks`, `nixosModules`, `homeManagerModules`, `devShells`, `formatter`. Каждый файл отвечает за один слой outputs.
 
 ## Ownership
 
@@ -11,6 +11,8 @@ All files here are owned by the system owner (zerg). These replace the monolithi
 ## Local Contracts
 
 - Each file is a flake-parts module: `{ inputs, ... }: { flake.*, perSystem.* }`
+- `parts/packages.nix` exports `packages.<system>.*` from the overlay in `pkgs/default.nix` (only derivations — never helper functions like `mkTauriAppImage`)
+- `parts/checks.nix` exports `checks.<system>.appimage-policy` and `checks.<system>.no-bundled-webkit-appimages` to prevent bundled WebKitGTK AppImages from entering the closure
 - `parts/nixos.nix` exports `nixosModules.<name>` для каждого NixOS-модуля в `modules/` и `nixosModules.default` как aggregator
 - `parts/home.nix` exports `homeManagerModules.<name>` для каждого home-manager модуля в `home/common/` и `homeManagerModules.default` как aggregator
 - Hosts и home-конфиги импортируют модули через `inputs.self.nixosModules.default` / `inputs.self.homeManagerModules.default` (не относительными путями)
@@ -30,8 +32,8 @@ All files here are owned by the system owner (zerg). These replace the monolithi
 ## Verification
 
 ```bash
-nix flake check
+nix build .#checks.x86_64-linux.appimage-policy .#checks.x86_64-linux.no-bundled-webkit-appimages --no-link
 nix eval .#nixosConfigurations.zerg.config.system.nixos.version
 nix eval .#homeConfigurations."zerg@zerg".activationPackage
-nix fmt
+nix fmt -- .
 ```
