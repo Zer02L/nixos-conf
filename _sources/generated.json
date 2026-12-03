@@ -38,11 +38,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-VaquwjRcjpAt+SbagjUYwUmsYF+OL0YaYK6aKzYfYhQ=",
+            "sha256": "sha256-AaRAeB1YaljFViTn6LFTbRPdxDOfHeuzltdrr3ynnEI=",
             "type": "url",
-            "url": "https://github.com/storytold/craft-launcher/releases/download/v0.20.6/artcraft-launcher-0.20.6-linux-x86_64.AppImage"
+            "url": "https://github.com/storytold/craft-launcher/releases/download/v0.20.7/artcraft-launcher-0.20.7-linux-x86_64.AppImage"
         },
-        "version": "0.20.6"
+        "version": "0.20.7"
     },
     "brave": {
         "cargoLock": null,
@@ -113,11 +113,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-fGpPZcgdH+u7AKwDbnn7nVGhdFk39tptTV2F6eYt6e0=",
+            "sha256": "sha256-dmZHsothpN3EWXC0eTHntWSM9zoXu4zb/5OVeifH/xU=",
             "type": "url",
-            "url": "https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.3/Happ.linux.x64.deb"
+            "url": "https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.11/Happ.linux.x64.deb"
         },
-        "version": "4.8.3"
+        "version": "4.8.11"
     },
     "kiri": {
         "cargoLock": null,
@@ -143,11 +143,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-HWUUvqzvn+dWcfS/embTp7zu+b3jn4FW0cpKcB6x4hY=",
+            "sha256": "sha256-0COCEtpvaVGSiCbJkgcdDPd/b9b3BhiZdYeZ270lwkU=",
             "type": "url",
-            "url": "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.7/obscura-x86_64-linux-stealth.tar.gz"
+            "url": "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.8/obscura-x86_64-linux-stealth.tar.gz"
         },
-        "version": "0.2.7"
+        "version": "0.2.8"
     },
     "omp": {
         "cargoLock": null,
@@ -158,11 +158,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-QmwIEhI30wCRKuhjWbw9XFb+tS4LiyFZ1+x4JGj67ZY=",
+            "sha256": "sha256-R1UGkSxZc5WM6vuMz7GlLvAgikbrN9r3S3Jtf6rQqcw=",
             "type": "url",
-            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.3.0/omp-linux-x64"
+            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.4.1/omp-linux-x64"
         },
-        "version": "19.3.0"
+        "version": "19.4.1"
     },
     "opencode": {
         "cargoLock": null,
@@ -188,11 +188,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-e0TtbawTKoN4SRVmOP2pJtt0uU6gFL2kaATHsYGDmiA=",
+            "sha256": "sha256-IadGa3595wfJx1jFRIYj1cAV/SuH4B6pkQbfrKoEy/k=",
             "type": "url",
-            "url": "https://github.com/stablyai/orca/releases/download/v1.4.284/orca-linux.AppImage"
+            "url": "https://github.com/stablyai/orca/releases/download/v1.4.287/orca-linux.AppImage"
         },
-        "version": "1.4.284"
+        "version": "1.4.287"
     },
     "pandacode": {
         "cargoLock": null,
@@ -203,11 +203,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-GoSs+bJ4DLlfxzpOug6VLL3dPu+XcKjfgCsTx/YN0xM=",
+            "sha256": "sha256-WpLFvl/Ye16hCjTMEtvwbCEJZKDkK1ZmNZCQpl/zJh0=",
             "type": "url",
-            "url": "https://github.com/aicodeking/pandacode/releases/download/v0.3.165/PandaCode-Linux-x86_64.AppImage"
+            "url": "https://github.com/aicodeking/pandacode/releases/download/v0.3.171/PandaCode-Linux-x86_64.AppImage"
         },
-        "version": "0.3.165"
+        "version": "0.3.171"
     },
     "pi-coding-agent": {
         "cargoLock": null,
@@ -278,11 +278,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-Kl2LtawEAZKf1KCebZSl/lXjm7Nr0CRAi9B+Qoo6xl4=",
+            "sha256": "sha256-iugrQgYzZ3ZBmcxJOKurXKqwwcdl9YRmIzZ21D4sYVY=",
             "type": "url",
-            "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14-nightly.20261130.5479/t3-0.1.14-nightly.20261130.5479-linux-x64.tar.gz"
+            "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14-nightly.20261202.5611/t3-0.1.14-nightly.20261202.5611-linux-x64.tar.gz"
         },
-        "version": "0.1.14-nightly.20261130.5479"
+        "version": "0.1.14-nightly.20261202.5611"
     },
     "t3code": {
         "cargoLock": null,
@@ -308,11 +308,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-iscQkOWxuBRJjPu+8o6CnAuZyjHgFJ/37FaHfoMXjbE=",
+            "sha256": "sha256-CaD3kAQ7o7j7b2PeiA9ASDQ2AbCkc3nHdlAt6ytcD+A=",
             "type": "url",
-            "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14-nightly.20261130.5479/T3-Code-Nightly-x86_64.AppImage"
+            "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14-nightly.20261202.5611/T3-Code-Nightly-x86_64.AppImage"
         },
-        "version": "0.1.14-nightly.20261130.5479"
+        "version": "0.1.14-nightly.20261202.5611"
     },
     "wfhelper": {
         "cargoLock": null,
