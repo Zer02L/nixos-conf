@@ -6,6 +6,8 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PUBLIC_LIST="$REPO_DIR/dotfiles/zapret/lists/list-general.txt"
 PRIVATE_EXCLUDE="$REPO_DIR/dotfiles/zapret/lists/private-exclude.txt"
 PRIVATE_INCLUDE="$REPO_DIR/dotfiles/zapret/lists/private-include.txt"
+IPSET_FILE="$REPO_DIR/dotfiles/zapret/lists/ipset-all.txt.gz"
+IPSET_URL="https://raw.githubusercontent.com/Flowseal/zapret-discord-youtube/refs/heads/main/.service/ipset-service.txt"
 
 cmd="${1:-help}"
 
@@ -145,6 +147,65 @@ case "$cmd" in
     fi
     ;;
 
+  update-ipset)
+    echo "=== Updating Zapret2 Game/Cloud IPSet ==="
+    TMP_RAW=$(mktemp)
+    TMP_CLEAN=$(mktemp)
+    TMP_GZ=$(mktemp)
+    trap 'rm -f "$TMP_RAW" "$TMP_CLEAN" "$TMP_GZ"' EXIT
+
+    if ! curl -fsSL --connect-timeout 10 --max-time 60 "$IPSET_URL" -o "$TMP_RAW"; then
+      echo "Error: failed to download ipset from $IPSET_URL" >&2
+      exit 1
+    fi
+
+    tr -d '\r' < "$TMP_RAW" | sed -e '/^[[:space:]]*$/d' -e '/^[[:space:]]*#/d' > "$TMP_CLEAN"
+
+    if command -v python3 >/dev/null 2>&1; then
+      cidr_count=$(python3 - "$TMP_CLEAN" <<'PY'
+import ipaddress, sys
+count = 0
+with open(sys.argv[1], "r", encoding="utf-8") as f:
+    for lineno, line in enumerate(f, 1):
+        s = line.strip()
+        if not s:
+            continue
+        try:
+            ipaddress.ip_network(s, strict=False)
+        except ValueError as e:
+            print(f"Invalid CIDR on line {lineno}: {s!r} ({e})", file=sys.stderr)
+            sys.exit(1)
+        count += 1
+print(count)
+PY
+)
+    else
+      if grep -qvE '^([0-9]{1,3}(\.[0-9]{1,3}){3}(/[0-9]{1,2})?|[0-9a-fA-F:]+(/[0-9]{1,3})?)$' "$TMP_CLEAN"; then
+        echo "Error: downloaded ipset contains unexpected non-CIDR lines" >&2
+        exit 1
+      fi
+      cidr_count=$(wc -l < "$TMP_CLEAN")
+    fi
+
+    if [ "${cidr_count:-0}" -lt 1000 ]; then
+      echo "Error: ipset has too few entries ($cidr_count < 1000); aborting update." >&2
+      exit 1
+    fi
+
+    gzip -9 -n -c "$TMP_CLEAN" > "$TMP_GZ"
+    mv -f "$TMP_GZ" "$IPSET_FILE"
+    chmod 644 "$IPSET_FILE"
+    echo "Updated $IPSET_FILE ($cidr_count CIDRs, $(wc -c < "$IPSET_FILE") bytes)."
+
+    if [ -w "$ZAPRET_DIR/lists" ] || [ -w "$ZAPRET_DIR/lists/ipset-all.txt.gz" ]; then
+      cp -f "$IPSET_FILE" "$ZAPRET_DIR/lists/ipset-all.txt.gz"
+      chmod 644 "$ZAPRET_DIR/lists/ipset-all.txt.gz" 2>/dev/null || true
+      echo "Synced to $ZAPRET_DIR/lists/ipset-all.txt.gz."
+    fi
+
+    echo "Run 'zapret-reload' (or 'zapret-restart') to apply the updated ipset."
+    ;;
+
   *)
     echo "Usage: $(basename "$0") <command>"
     echo ""
@@ -154,6 +215,7 @@ case "$cmd" in
     echo "  backup-sops   - Save and encrypt all detected hosts into secrets.yaml using SOPS"
     echo "  add-private   - Add a private domain to local private-exclude.txt (never committed to git)"
     echo "  exclude-sops  - Add and encrypt private domain/IP in secrets.yaml via SOPS"
+    echo "  update-ipset  - Download, validate, and gzip ipset-all.txt.gz from Flowseal"
     exit 0
     ;;
 esac

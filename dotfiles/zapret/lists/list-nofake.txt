@@ -1,4 +1,4 @@
-# Domains that reset TCP connections when receiving fake packets (AWS CloudFront, Atoma Cloud, Darktide, Discord/Cloudflare)
+# Domains that reset TCP connections when receiving fake packets (AWS CloudFront, Atoma Cloud, Darktide, KF3/PROS/Hydra, Discord/Cloudflare)
 fatsharkgames.se
 auth.fatsharkgames.se
 darktide-backend.fatsharkgames.se
@@ -12,4 +12,17 @@ bsp-cdn-prod.atoma.cloud
 playdarktide.com
 amazonaws.com
 cloudfront.net
+prismray.io
+hydragameservices.io
+saber.games
+tripwireinteractive.net
+epicgames.dev
+epicgames.com
+unrealengine.com
+azure.com
+cloudapp.azure.com
+playfabapi.com
+i3d.net
+multiplay.com
+edgegap.net
 

@@ -65,6 +65,8 @@ in
           {
             reject-telemetry-domains = {
               name = "reject-telemetry-domains";
+              created = "2026-01-01T00:00:00Z";
+              updated = "2026-01-01T00:00:00Z";
               enabled = true;
               precedence = true;
               nolog = false;
@@ -81,6 +83,8 @@ in
         // lib.optionalAttrs cfg.silentMode {
           allow-default-audit = {
             name = "allow-default-audit";
+            created = "2026-01-01T00:00:00Z";
+            updated = "2026-01-01T00:00:00Z";
             enabled = true;
             precedence = false;
             nolog = false;

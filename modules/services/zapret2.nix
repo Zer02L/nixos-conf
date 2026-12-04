@@ -38,6 +38,19 @@ let
       "playdarktide.com"
       "amazonaws.com"
       "cloudfront.net"
+      "prismray.io"
+      "hydragameservices.io"
+      "saber.games"
+      "tripwireinteractive.net"
+      "epicgames.dev"
+      "epicgames.com"
+      "unrealengine.com"
+      "azure.com"
+      "cloudapp.azure.com"
+      "playfabapi.com"
+      "i3d.net"
+      "multiplay.com"
+      "edgegap.net"
     ]
     ++ (readListFile (listsDir + "/list-nofake.txt"))
   );
@@ -67,6 +80,14 @@ let
 
   privateExcludePath = "/var/lib/zapret2/private-exclude.txt";
   privateIncludePath = "/var/lib/zapret2/private-include.txt";
+
+  syncDotfilesLists = ''
+    if [ -d /home/zerg/nixos-conf/dotfiles/zapret/lists ]; then
+      mkdir -p /var/lib/zapret2/lists
+      cp -rf /home/zerg/nixos-conf/dotfiles/zapret/lists/* /var/lib/zapret2/lists/
+      chmod -R 644 /var/lib/zapret2/lists/* 2>/dev/null || true
+    fi
+  '';
 in
 {
   options.services.custom-zapret = {
@@ -113,6 +134,9 @@ in
         2083
         2087
         2096
+        11700
+        11701
+        11702
       ];
       description = "TCP ports routed to Zapret2 at firewall level.";
     };
@@ -132,16 +156,19 @@ in
 
         mkdir -p /var/lib/zapret2/lists
         mkdir -p /var/lib/zapret2/lua
-        chmod 755 /var/lib/zapret2 /var/lib/zapret2/lists /var/lib/zapret2/lua
+        mkdir -p /var/lib/zapret2/fake
+        chmod 755 /var/lib/zapret2 /var/lib/zapret2/lists /var/lib/zapret2/lua /var/lib/zapret2/fake
 
-        # Link package Lua scripts
+        # Link package Lua scripts and built-in fake blobs
         ln -sfn ${config.services.zapret2.package}/share/zapret2/lua/* /var/lib/zapret2/lua/
+        ln -sfn ${config.services.zapret2.package}/share/zapret2/files/fake/* /var/lib/zapret2/fake/
 
         # Ensure all expected list files exist
         touch /var/lib/zapret2/lists/list-general.txt
         touch /var/lib/zapret2/lists/list-google.txt
         touch /var/lib/zapret2/lists/list-nofake.txt
         touch /var/lib/zapret2/lists/list-exclude.txt
+        touch /var/lib/zapret2/lists/ipset-exclude.txt
         touch /var/lib/zapret2/lists/private-exclude.txt
         touch /var/lib/zapret2/lists/private-include.txt
         touch /var/lib/zapret2/http-hosts.txt
@@ -256,6 +283,7 @@ in
         if [ "$EUID" -ne 0 ]; then
           exec sudo "$0" "$@"
         fi
+        ${syncDotfilesLists}
         if ! zapret-test >/dev/null 2>&1; then
           echo "ERROR: dotfiles/zapret/zapret2.conf has syntax errors! Run 'zapret-test' to inspect." >&2
           zapret-test
@@ -287,6 +315,7 @@ in
         if [ "$EUID" -ne 0 ]; then
           exec sudo "$0" "$@"
         fi
+        ${syncDotfilesLists}
         if ! zapret-test >/dev/null 2>&1; then
           echo "ERROR: dotfiles/zapret/zapret2.conf has syntax errors! Run 'zapret-test' to inspect." >&2
           zapret-test
@@ -339,7 +368,7 @@ in
           };
         };
 
-        # Profile 1.5: Soft HTTPS desync (pure split without fake) for AWS CloudFront, Atoma Cloud, Darktide, Discord
+        # Profile 1.5: Soft HTTPS desync (pure split without fake) for AWS CloudFront, Atoma Cloud, Darktide, KF3/PROS/Hydra, Discord
         https-nofake = {
           priority = 150;
           hosts = {
@@ -347,7 +376,7 @@ in
             exclude = cfg.excludeDomains;
           };
           parameters = [
-            "--filter-tcp=443,8443,2053,2083,2087,2096"
+            "--filter-tcp=443,8443,2053,2083,2087,2096,11700-11702"
             "--payload=tls_client_hello"
             "--hostlist-exclude=${privateExcludePath}"
             "--lua-desync=multisplit:pos=1,midsld"
@@ -392,6 +421,7 @@ in
           priority = 400;
           parameters = [
             "--filter-udp=19294-19344,50000-65535"
+            "--filter-l7=discord,stun"
             "--payload=stun,discord_ip_discovery"
             "--lua-desync=fake:blob=0x00000000000000000000000000000000:repeats=6"
           ];
@@ -410,6 +440,20 @@ in
             "--filter-udp=443"
             "--payload=quic_initial"
             "--lua-desync=fake:blob=fake_default_quic:repeats=2"
+          ];
+        };
+
+        # Profile 6: Game UDP (AWS GameLift, Cloudflare, Azure, Hetzner, OVH — KF3/UE5/Hydra)
+        game-udp = {
+          priority = 600;
+          parameters = [
+            "--filter-udp=1024-65535"
+            "--filter-l7=unknown"
+            "--ipset=/var/lib/zapret2/lists/ipset-all.txt.gz"
+            "--ipset-exclude=/var/lib/zapret2/lists/ipset-exclude.txt"
+            "--out-range=-n4"
+            "--payload=unknown"
+            "--lua-desync=fake:blob=fake_default_quic:repeats=10:payload=unknown"
           ];
         };
       };
