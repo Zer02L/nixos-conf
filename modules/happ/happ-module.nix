@@ -12,6 +12,7 @@ let
     types
     stringAfter
     mkAfter
+    optionalString
     ;
   cfg = config.services.happ;
 
@@ -54,23 +55,32 @@ let
   # on the physical uplink instead, including for directSites domains such
   # as Discord, so the resolved address matches the real egress path.
   #
-  # Zapret must also stand down while the tunnel is up. Its nfqws2 queues all
-  # TCP/443 leaving the physical uplink and its `https-general` profile has no
-  # hostlist, so it applies fake-TLS desync to *every* TLS ClientHello --
-  # including xray's own upstream/DoH connections (1.1.1.1 / 8.8.8.8:443 from
-  # routing.json). That leaves the tunnel with no working upstream and every
-  # app hangs. The nft rule uses `queue ... bypass`, so stopping the daemon is
-  # enough; the nftables table itself can stay in place.
+  # Zapret pauses by default while the tunnel is up (`pauseZapretWhileConnected`).
+  # Its nfqws2 queues TCP traffic leaving the physical uplink and its
+  # `https-general` profile has no hostlist, so it applies fake-TLS desync to
+  # *every* TLS ClientHello -- including xray's own upstream/DoH connections
+  # unless those upstream hosts/IPs are explicitly excluded in Zapret2.
+  # Setting `pauseZapretWhileConnected = false` keeps Zapret2 running alongside
+  # Happ for split-tunneling (Direct sites in Happ + DPI bypass on physicalInterface).
+  # The nft rule uses `queue ... bypass`, so stopping the daemon is enough; the
+  # nftables table itself can stay in place.
+  #
+  # Also drop Happ's IPv6 default route (`happ-xray` blackholes IPv6 UDP,
+  # stalling STUN/DTLS/Discord voice) and keep `physicalInterface` as the DNS
+  # default-route so `systemd-resolved` does not split queries across links.
   dnsScript = pkgs.writeShellScript "happ-network" ''
     set -eu
     if ${ip} link show dev ${cfg.tunInterface} > /dev/null 2>&1; then
       echo "happ-network: ${cfg.tunInterface} is up, pinning DNS to ${cfg.physicalInterface}"
       ${resolvectl} dns ${cfg.physicalInterface} ${lib.concatStringsSep " " resolverDns}
-      ${resolvectl} domain ${cfg.physicalInterface} '~.' '~discord.com'
-      ${resolvectl} default-route ${cfg.physicalInterface} false
+      ${resolvectl} domain ${cfg.physicalInterface} '~.'
+      ${resolvectl} default-route ${cfg.physicalInterface} true
       ${resolvectl} default-route ${cfg.tunInterface} false || true
+      ${ip} -6 route del default dev ${cfg.tunInterface} 2>/dev/null || true
 
+      ${optionalString cfg.pauseZapretWhileConnected ''
       ${systemctl} stop nfqws2@default > /dev/null 2>&1 || true
+      ''}
 
       gw=$(${ip} -4 route show default dev ${cfg.physicalInterface} | ${head} -n1 | ${awk} '{print $3}')
       if [ -n "$gw" ]; then
@@ -83,20 +93,29 @@ let
       ${resolvectl} domain ${cfg.physicalInterface} "" || true
       ${ip} rule del uidrange ${directUid}-${directUid} table ${directTable} priority 1000 2>/dev/null || true
       ${ip} route flush table ${directTable} || true
+      ${optionalString cfg.pauseZapretWhileConnected ''
       ${systemctl} start nfqws2@default > /dev/null 2>&1 || true
+      ''}
     fi
   '';
 
   # The udev `remove` event for a TUN device is unreliable in practice -- on a
   # GUI disconnect it is often never delivered, so the udev-triggered script
-  # above cannot be relied on to bring Zapret back. A lightweight timer keeps
-  # the daemon's state in sync with the tunnel instead. Both `systemctl stop`
-  # and `systemctl start` are no-ops when already in the requested state.
+  # above cannot be relied on to bring Zapret back. Also, xray-core can install
+  # the IPv6 default route slightly after the TUN link appears. A lightweight
+  # timer keeps the TUN IPv6 route stripped and Zapret's state in sync with the
+  # tunnel. Both `systemctl stop` and `systemctl start` are no-ops when already
+  # in the requested state.
   zapretSyncScript = pkgs.writeShellScript "happ-zapret-sync" ''
     if ${ip} link show dev ${cfg.tunInterface} > /dev/null 2>&1; then
+      ${ip} -6 route del default dev ${cfg.tunInterface} 2>/dev/null || true
+      ${optionalString cfg.pauseZapretWhileConnected ''
       ${systemctl} stop nfqws2@default > /dev/null 2>&1 || true
+      ''}
+    ${optionalString cfg.pauseZapretWhileConnected ''
     else
       ${systemctl} start nfqws2@default > /dev/null 2>&1 || true
+    ''}
     fi
   '';
 
@@ -105,8 +124,12 @@ let
   # even when dhcpcd (re)configures the Happ interface.
   dhcpcdHook = mkAfter ''
     ${resolvectl} dns ${cfg.physicalInterface} ${lib.concatStringsSep " " resolverDns} || true
-    ${resolvectl} domain ${cfg.physicalInterface} '~.' '~discord.com' || true
-    ${resolvectl} default-route ${cfg.physicalInterface} false || true
+    ${resolvectl} domain ${cfg.physicalInterface} '~.' || true
+    ${resolvectl} default-route ${cfg.physicalInterface} true || true
+    if ${ip} link show dev ${cfg.tunInterface} > /dev/null 2>&1; then
+      ${resolvectl} default-route ${cfg.tunInterface} false || true
+      ${ip} -6 route del default dev ${cfg.tunInterface} 2>/dev/null || true
+    fi
     gw=$(${ip} -4 route show default dev ${cfg.physicalInterface} | ${head} -n1 | ${awk} '{print $3}')
     if [ -n "$gw" ]; then
       ${ip} route replace default via "$gw" dev ${cfg.physicalInterface} table ${directTable} || true
@@ -175,6 +198,22 @@ in
         bypass). Keep it in sync with `services.custom-zapret.interfaces`.
       '';
     };
+
+    pauseZapretWhileConnected = mkOption {
+      type = types.bool;
+      default = true;
+      description = ''
+        Automatically stop `nfqws2@default` while `tunInterface` (`happ-xray`)
+        is up and start it again when the tunnel goes down.
+
+        Keep `true` for the auto-switch setup (Happ handles all traffic while
+        connected; Zapret2 handles DPI bypass when Happ is off). Set to `false`
+        to run Happ split-tunneling (`Direct` sites) together with Zapret2 on
+        `physicalInterface`; in that mode, make sure your Happ VPN server
+        domains/IPs are listed in Zapret2 `private-exclude.txt` /
+        `ipset-exclude.txt` so Zapret2 does not break xray's upstream TLS.
+      '';
+    };
   };
 
   config = mkIf cfg.enable {
@@ -226,16 +265,17 @@ in
     };
 
     # Belt-and-braces: make sure Zapret comes back even when the TUN's udev
-    # remove event is missed (which happens on a normal GUI disconnect).
+    # remove event is missed (which happens on a normal GUI disconnect), and
+    # keep any delayed IPv6 default route on the TUN stripped.
     systemd.services.happ-zapret-sync = {
-      description = "Keep Zapret paused while the Happ tunnel is up";
+      description = "Reconcile TUN IPv6 route and Zapret state while Happ is up";
       serviceConfig = {
         Type = "oneshot";
         ExecStart = zapretSyncScript;
       };
     };
     systemd.timers.happ-zapret-sync = {
-      description = "Reconcile Zapret with the Happ tunnel state";
+      description = "Reconcile TUN IPv6 route and Zapret with the Happ tunnel state";
       timerConfig = {
         OnBootSec = "10s";
         OnUnitActiveSec = "5s";

@@ -51,6 +51,14 @@ let
       "i3d.net"
       "multiplay.com"
       "edgegap.net"
+      "tripwireinteractive.com"
+      "on.epicgames.com"
+      "easyanticheat.net"
+      "eac-cdn.com"
+      "playfab.com"
+      "unity3d.com"
+      "vivox.com"
+      "epicgames.net"
     ]
     ++ (readListFile (listsDir + "/list-nofake.txt"))
   );
@@ -125,20 +133,13 @@ in
     };
 
     tcpPorts = lib.mkOption {
-      type = lib.types.listOf lib.types.port;
-      default = [
+      type = lib.types.nullOr (lib.types.listOf lib.types.port);
+      default = null;
+      example = [
         80
         443
-        8443
-        2053
-        2083
-        2087
-        2096
-        11700
-        11701
-        11702
       ];
-      description = "TCP ports routed to Zapret2 at firewall level.";
+      description = "TCP ports routed to Zapret2 at firewall level. null means all non-local TCP ports (limited by maxPackets).";
     };
   };
 
@@ -169,6 +170,7 @@ in
         touch /var/lib/zapret2/lists/list-nofake.txt
         touch /var/lib/zapret2/lists/list-exclude.txt
         touch /var/lib/zapret2/lists/ipset-exclude.txt
+        touch /var/lib/zapret2/lists/ipset-games.txt
         touch /var/lib/zapret2/lists/private-exclude.txt
         touch /var/lib/zapret2/lists/private-include.txt
         touch /var/lib/zapret2/http-hosts.txt
@@ -383,6 +385,21 @@ in
           ];
         };
 
+        # Profile 1.7: Kestrel / PROS non-TLS binary TCP (Ports 11700-11702)
+        kestrel-tcp = {
+          priority = 175;
+          parameters = [
+            "--filter-tcp=11700-11702"
+            "--filter-l7=unknown"
+            "--ipset=/var/lib/zapret2/lists/ipset-all.txt.gz"
+            "--ipset=/var/lib/zapret2/lists/ipset-games.txt"
+            "--ipset-exclude=/var/lib/zapret2/lists/ipset-exclude.txt"
+            "--out-range=-d2"
+            "--payload=unknown"
+            "--lua-desync=multisplit:pos=2:payload=unknown"
+          ];
+        };
+
         # Profile 2: Critical HTTPS (YouTube, etc.)
         https-critical = {
           priority = 200;
@@ -416,12 +433,31 @@ in
           ];
         };
 
-        # Profile 4: Discord Voice / STUN
+        # Profile 3.5: Game / TURN / Beacon TLS on high TCP ports (1024-65535)
+        game-tcp = {
+          priority = 350;
+          hosts = {
+            exclude = cfg.excludeDomains;
+          };
+          parameters = [
+            "--filter-tcp=1024-65535"
+            "--filter-l7=tls"
+            "--ipset=/var/lib/zapret2/lists/ipset-all.txt.gz"
+            "--ipset=/var/lib/zapret2/lists/ipset-games.txt"
+            "--ipset-exclude=/var/lib/zapret2/lists/ipset-exclude.txt"
+            "--hostlist-exclude=${privateExcludePath}"
+            "--payload=tls_client_hello"
+            "--lua-desync=multisplit:pos=1,midsld"
+          ];
+        };
+
+        # Profile 4: Discord Voice / STUN / TURN
         discord-voice = {
           priority = 400;
           parameters = [
-            "--filter-udp=19294-19344,50000-65535"
+            "--filter-udp=443,1024-65535"
             "--filter-l7=discord,stun"
+            "--ipset-exclude=/var/lib/zapret2/lists/ipset-exclude.txt"
             "--payload=stun,discord_ip_discovery"
             "--lua-desync=fake:blob=0x00000000000000000000000000000000:repeats=6"
           ];
@@ -431,29 +467,31 @@ in
         quic = {
           priority = 500;
           hosts = {
-            include = [
-              "youtube.com"
-              "googlevideo.com"
-            ];
+            include = lib.filter (d: !(builtins.elem d cfg.nofakeDomains)) cfg.includeDomains;
+            exclude = cfg.excludeDomains;
           };
           parameters = [
             "--filter-udp=443"
+            "--filter-l7=quic"
             "--payload=quic_initial"
-            "--lua-desync=fake:blob=fake_default_quic:repeats=2"
+            "--hostlist=${privateIncludePath}"
+            "--hostlist-exclude=${privateExcludePath}"
+            "--lua-desync=fake:blob=fake_default_quic:repeats=6"
           ];
         };
 
-        # Profile 6: Game UDP (AWS GameLift, Cloudflare, Azure, Hetzner, OVH — KF3/UE5/Hydra)
+        # Profile 6: Game UDP / DTLS (AWS GameLift, GCP/Edgegap, Azure, Cloudflare, Hetzner, OVH — KF3/UE5/Hydra)
         game-udp = {
           priority = 600;
           parameters = [
             "--filter-udp=1024-65535"
-            "--filter-l7=unknown"
+            "--filter-l7=dtls,unknown"
             "--ipset=/var/lib/zapret2/lists/ipset-all.txt.gz"
+            "--ipset=/var/lib/zapret2/lists/ipset-games.txt"
             "--ipset-exclude=/var/lib/zapret2/lists/ipset-exclude.txt"
-            "--out-range=-n4"
-            "--payload=unknown"
-            "--lua-desync=fake:blob=fake_default_quic:repeats=10:payload=unknown"
+            "--out-range=-n2"
+            "--payload=dtls_client_hello,unknown"
+            "--lua-desync=fake:blob=fake_default_quic:repeats=10:payload=dtls_client_hello,unknown"
           ];
         };
       };

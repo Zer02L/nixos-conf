@@ -25,4 +25,12 @@ playfabapi.com
 i3d.net
 multiplay.com
 edgegap.net
+tripwireinteractive.com
+on.epicgames.com
+easyanticheat.net
+eac-cdn.com
+playfab.com
+unity3d.com
+vivox.com
+epicgames.net
 
