@@ -71,6 +71,7 @@ let
     sitecraft = import ../modules/services/sitecraft.nix;
     desktop = import ../modules/desktop/foundation.nix;
     plasma = import ../modules/desktop/plasma.nix;
+    noctalia-greeter = import ../modules/desktop/noctalia-greeter.nix;
     umbriel = import ../modules/desktop/umbriel.nix;
     we-layerd = import ../modules/desktop/we-layerd.nix;
     users-zerg = import ../modules/users/zerg.nix;

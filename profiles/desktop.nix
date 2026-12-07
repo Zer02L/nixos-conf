@@ -6,6 +6,7 @@
     ../modules/fonts.nix
     ../modules/desktop/foundation.nix
     ../modules/desktop/plasma.nix
+    ../modules/desktop/noctalia-greeter.nix
     ../modules/desktop/umbriel.nix
     ../modules/desktop/we-layerd.nix
     ../modules/services/pipewire.nix

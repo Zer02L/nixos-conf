@@ -1,5 +1,9 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 {
+  imports = [ inputs.luciole.homeModules.default ];
+
+  programs.luciole.enable = true;
+
   programs.noctalia = {
     enable = true;
     settings = {
@@ -32,7 +36,8 @@
     "Mod+Space" = "spawn noctalia msg panel-toggle launcher"
     "Mod+D" = "spawn noctalia msg panel-toggle launcher"
     "Mod+C" = "spawn noctalia msg panel-toggle control-center"
-    "Mod+E" = "spawn ghostty -e yazi"
+    "Mod+E" = "spawn luciole"
+    "Mod+Ctrl+E" = "spawn ghostty -e yazi"
     "Mod+B" = "spawn firefox"
 
     # --- Управление окнами ---
