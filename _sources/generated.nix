@@ -72,10 +72,10 @@
   };
   kiri = {
     pname = "kiri";
-    version = "0.3.1";
+    version = "0.3.2";
     src = fetchurl {
-      url = "https://download.runkiri.com/kiri_0.3.1_amd64.deb";
-      sha256 = "sha256-biaueYGyryCVMYd/97cxY/y9MLzx7VDdTemTA7MitUg=";
+      url = "https://download.runkiri.com/kiri_0.3.2_amd64.deb";
+      sha256 = "sha256-5FDHqI1UFhWKFdfLFgZiRuJHHOnG4DmFKCpSfanNUlc=";
     };
   };
   obscura = {
@@ -88,34 +88,34 @@
   };
   omp = {
     pname = "omp";
-    version = "19.4.8";
+    version = "19.4.9";
     src = fetchurl {
-      url = "https://github.com/can1357/oh-my-pi/releases/download/v19.4.8/omp-linux-x64";
-      sha256 = "sha256-sef27xYP+Nsnleo0CGpPFHkJuqfcV3UoRe3TpSdrhjE=";
+      url = "https://github.com/can1357/oh-my-pi/releases/download/v19.4.9/omp-linux-x64";
+      sha256 = "sha256-x1Yg5HM/tdScstBpDFB1jCWUvOZObDBgS3rcPpy1wVY=";
     };
   };
   opencode = {
     pname = "opencode";
-    version = "2.4.5";
+    version = "2.4.6";
     src = fetchurl {
-      url = "https://github.com/anomalyco/opencode/releases/download/v2.4.5/opencode-linux-x64.tar.gz";
-      sha256 = "sha256-UaQ55VItTdBcKsjpfPPP3e/9w9QRb2RKy5AXQdlA/f8=";
+      url = "https://github.com/anomalyco/opencode/releases/download/v2.4.6/opencode-linux-x64.tar.gz";
+      sha256 = "sha256-/qAyNv6CXJ/N6+h53CJ9iAMVgGVnafs4dCzN18zpD6k=";
     };
   };
   orca = {
     pname = "orca";
-    version = "1.4.295";
+    version = "1.4.299";
     src = fetchurl {
-      url = "https://github.com/stablyai/orca/releases/download/v1.4.295/orca-linux.AppImage";
-      sha256 = "sha256-nvrofSnWN/m9c0Ar0BTx0taaGDZZoYqvxfp2AZiJA9w=";
+      url = "https://github.com/stablyai/orca/releases/download/v1.4.299/orca-linux.AppImage";
+      sha256 = "sha256-t2zSeo3k0ef2l27msf8BXhKIuRfc8PXIfGSiRhlEGBQ=";
     };
   };
   pandacode = {
     pname = "pandacode";
-    version = "0.3.173";
+    version = "0.3.175";
     src = fetchurl {
-      url = "https://github.com/aicodeking/pandacode/releases/download/v0.3.173/PandaCode-Linux-x86_64.AppImage";
-      sha256 = "sha256-4Uwty1qmOSkSDtJly9njJqJ/dHEXA3AQj1MpOUvZjnw=";
+      url = "https://github.com/aicodeking/pandacode/releases/download/v0.3.175/PandaCode-Linux-x86_64.AppImage";
+      sha256 = "sha256-GH9ACAydAeJ5ZWc1R0rbeyo273diXsLVLYd9OQPXa4w=";
     };
   };
   pi-coding-agent = {
@@ -144,34 +144,34 @@
   };
   t3-cli = {
     pname = "t3-cli";
-    version = "0.1.14";
+    version = "0.1.15";
     src = fetchurl {
-      url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-linux-x64.tar.gz";
-      sha256 = "sha256-+n2sgfxD/iOg/Kmv8d+7067hw03oCBpcMFUkYVPO0NI=";
+      url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.15/t3-0.1.15-linux-x64.tar.gz";
+      sha256 = "sha256-6oCRPN+2yCNhTKwRDchrMtx6n7M2nO2s6gKe8IQU56Q=";
     };
   };
   t3-cli-nightly = {
     pname = "t3-cli-nightly";
-    version = "0.1.15-nightly.20261207.5851";
+    version = "0.1.16-nightly.20261208.5927";
     src = fetchurl {
-      url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.15-nightly.20261207.5851/t3-0.1.15-nightly.20261207.5851-linux-x64.tar.gz";
-      sha256 = "sha256-4dKzQGa2nSBuSCPDSbFEKr5ZIjm8w0uwBYB5+heXXOE=";
+      url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.16-nightly.20261208.5927/t3-0.1.16-nightly.20261208.5927-linux-x64.tar.gz";
+      sha256 = "sha256-WdFEzN/NeONU+FotXosphFW6Q6s1RiPxhN3Wwb9Zguw=";
     };
   };
   t3code = {
     pname = "t3code";
-    version = "0.1.14";
+    version = "0.1.15";
     src = fetchurl {
-      url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.14/T3-Code-x86_64.AppImage";
-      sha256 = "sha256-oTZI7w2SmMxrXVP0doEFdQ3AifSjinjqJ7+o5IreekU=";
+      url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.15/T3-Code-x86_64.AppImage";
+      sha256 = "sha256-rgdPSRFqAxLxQnS77RQONukf0ftNP/aHlZcP6cJzM6k=";
     };
   };
   t3code-nightly = {
     pname = "t3code-nightly";
-    version = "0.1.15-nightly.20261207.5851";
+    version = "0.1.16-nightly.20261208.5927";
     src = fetchurl {
-      url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.15-nightly.20261207.5851/T3-Code-Nightly-x86_64.AppImage";
-      sha256 = "sha256-Mmx1a6Ie4pkoULH6xAtjVDbcu9sePMSZTyqDQhiji8c=";
+      url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.16-nightly.20261208.5927/T3-Code-Nightly-x86_64.AppImage";
+      sha256 = "sha256-ERLyRaN6zXzS5xpTzWdIJC+yBBm/Fp7lncFZhpwAFgA=";
     };
   };
   wfhelper = {
