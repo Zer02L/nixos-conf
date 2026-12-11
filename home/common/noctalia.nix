@@ -109,6 +109,9 @@
     "Mod+Shift+8" = "window-move-to-workspace 8"
     "Mod+Shift+9" = "window-move-to-workspace 9"
 
+    "Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+    "Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+
     # --- Скриншоты через Noctalia ---
     "Print" = "spawn noctalia msg screenshot-annotate"
     "Shift+Print" = "spawn noctalia msg screenshot-fullscreen"
