@@ -21,4 +21,13 @@
   environment.sessionVariables = {
     MANGOHUD = "1";
   };
+
+  # Модуль ядра ntsync для снижения оверхеда синхронизации в Proton/Wine
+  boot.kernelModules = [ "ntsync" ];
+  services.udev.extraRules = ''
+    KERNEL=="ntsync", MODE="0666"
+  '';
+
+  # Отключение split-lock mitigation (частая причина микрофризов в Windows-играх под Proton)
+  boot.kernel.sysctl."kernel.split_lock_mitigate" = 0;
 }

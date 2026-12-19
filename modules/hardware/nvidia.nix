@@ -27,5 +27,8 @@
     NIXOS_OZONE_WL = "1"; # Electron/Chromium → Wayland
     __GLX_VENDOR_LIBRARY_NAME = "nvidia"; # GLX через Nvidia (Qt fix)
     __EGL_VENDOR_LIBRARY_DIRS = "/run/opengl-driver/share/glvnd/egl_vendor.d";
+    __GL_SHADER_DISK_CACHE = "1";
+    __GL_SHADER_DISK_CACHE_SIZE = "10737418240"; # 10 GiB (дефолт 1 GiB переполняется в DX12/VKD3D)
+    __GL_SHADER_DISK_CACHE_SKIP_CLEANUP = "1";
   };
 }

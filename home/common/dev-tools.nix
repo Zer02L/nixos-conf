@@ -4,7 +4,21 @@
 , inputs
 , ...
 }:
+let
+  rustToolchain = inputs.fenix.packages.${pkgs.stdenv.hostPlatform.system}.stable.withComponents [
+    "cargo"
+    "clippy"
+    "rust-analyzer"
+    "rust-src"
+    "rustc"
+    "rustfmt"
+  ];
+in
 {
+  home.sessionVariables = {
+    RUST_SRC_PATH = "${rustToolchain}/lib/rustlib/src/rust/library";
+  };
+
   home.packages = with pkgs; [
     # Lua
     lua-language-server
@@ -30,7 +44,7 @@
     pyright
 
     # Rust
-    rust-analyzer
+    rustToolchain
     cargo-tauri
     obscura
 
