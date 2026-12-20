@@ -264,6 +264,20 @@ in
       };
     };
 
+    # While the tunnel is up, nfqws2 must not run at all -- but the state has to
+    # be enforced by the unit itself, not only by the sync timer below.
+    # `switch-to-configuration` restarts every unit whose definition changed
+    # during activation, so a rebuild with Happ connected used to start
+    # nfqws2@default and the timer stopped it again within 5s: the stop
+    # SIGTERMed the unit's ExecStartPre, the start job failed, and the whole
+    # activation aborted with exit status 4 (nh then refuses to register the
+    # generation). With the condition, activation skips the start instead of
+    # failing it; the timer still stops a daemon that is already running when
+    # the tunnel comes up.
+    systemd.services."nfqws2@default" = mkIf cfg.pauseZapretWhileConnected {
+      unitConfig.ConditionPathExists = "!/sys/class/net/${cfg.tunInterface}";
+    };
+
     # Belt-and-braces: make sure Zapret comes back even when the TUN's udev
     # remove event is missed (which happens on a normal GUI disconnect), and
     # keep any delayed IPv6 default route on the TUN stripped.
