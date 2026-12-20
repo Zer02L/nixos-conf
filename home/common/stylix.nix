@@ -9,6 +9,11 @@
   stylix = {
     enable = true;
 
+    # Stylix main сейчас помечен как release 26.11, а nixpkgs/home-manager
+    # идут по unstable (27.05). Ревизия Stylix уже последняя — выровнять
+    # версии можно только переходом на stable, поэтому глушим проверку.
+    enableReleaseChecks = false;
+
     # Цветовая схема — Gruvbox Dark (Medium)
     base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-dark-medium.yaml";
     polarity = "dark";
@@ -47,13 +52,11 @@
 
     # Какие приложения темизировать
     targets = {
-      # platform: "qtct" — использует qtstyleplugin-kvantum для темизации Qt.
-      # "kde" пока не поддерживается Stylix (выдаёт trace-предупреждение),
-      # будет добавлено в будущем.
-      qt = {
-        enable = true;
-        platform = "kde";
-      };
+      # Qt не темизируем через Stylix: Stylix поддерживает только qtct.
+      # При необходимости единой темы для Qt-приложений можно включить позже.
+      qt.enable = false;
+      # KDE/Plasma удалён — не генерируем KDE-тему и не тащим stylix-kde-theme.
+      kde.enable = false;
       gtk.enable = true;
       fish.enable = true;
       neovim.enable = true;
@@ -61,6 +64,7 @@
       tmux.enable = true;
       fzf.enable = true;
       zed.enable = true;
+      river.enable = false; # не используем River; старый таргет Stylix писал в переименованную опцию HM
 
       # Отключено — управляется через dotfiles.nix с кастомными конфигами
       ghostty.enable = false;

@@ -35,7 +35,6 @@ docs/                   — architectural guides & deployment manuals
 - [Zapret2 Runbook](./docs/ZAPRET.md) — DPI-bypass: управление, списки, troubleshooting
 - [Zapret2 Security Analysis](./SECURITY.md) — threat model и изоляция `nfqws2`
 - [ComfyUI](./docs/COMFYUI.md) — rootless Podman + NVIDIA GPU
-- [KDE Plasma desktops](./docs/KDE-DESKTOPS.md) — виртуальные столы и KWin rules
 - [Neovim cheatsheet](./docs/CHEATSHEET.md) — ключевые привязки
 - [Disk recovery (btrfs, archive)](./docs/btrfs-recovery.md) — устаревшая схема, только для исторических burst-дисков
 - [AI agents install reference](./home/common/llm-agents-install.md) — ручная установка CLI-агентов

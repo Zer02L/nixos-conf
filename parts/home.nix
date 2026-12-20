@@ -37,9 +37,7 @@ let
     tmux = import ../home/common/tmux.nix;
     # secrets = import ../home/common/secrets.nix;
     yazi = import ../home/common/yazi.nix;
-    # karousel = import ../home/common/karousel.nix;
     mangohud = import ../home/common/mangohud.nix;
-    plasma = import ../home/common/plasma.nix;
     noctalia = import ../home/common/noctalia.nix;
     stylix = import ../home/common/stylix.nix;
     # karing = import ../home/common/karing.nix;

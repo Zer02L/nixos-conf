@@ -34,6 +34,12 @@ in
     # ghostty
     ".config/ghostty/config".source = mkOutOfStoreSymlink "${dotfilesDir}/ghostty/config";
 
+    # noctalia — живой конфиг; палитра stylix остаётся в nix
+    ".config/noctalia/config.toml".source = mkOutOfStoreSymlink "${dotfilesDir}/noctalia/config.toml";
+
+    # umbriel — живой конфиг композитора
+    ".config/umbriel/config.toml".source = mkOutOfStoreSymlink "${dotfilesDir}/umbriel/config.toml";
+
     # nvim
     ".config/nvim".source = mkOutOfStoreSymlink "${dotfilesDir}/nvim";
 

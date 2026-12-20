@@ -1,0 +1,91 @@
+# Noctalia settings — редактируется на лету, без пересборки.
+# Note: GUI Settings пишет переопределения в ~/.local/state/noctalia/settings.toml
+# и они имеют приоритет над этим файлом.
+
+[desktop_widgets]
+enabled = true
+
+[desktop_widgets.widget.audio_main]
+box_height = 120.0
+box_width = 480.0
+cx = 960.0
+cy = 600.0
+flip_x = false
+flip_y = false
+output = "DP-1"
+rotation = 0.0
+type = "audio_visualizer"
+
+[desktop_widgets.widget.audio_main.settings]
+background = false
+bands = 32
+centered = true
+color_1 = "primary"
+color_2 = "secondary"
+mirrored = true
+show_when_idle = false
+
+[desktop_widgets.widget.clock_main]
+box_height = 0.0
+box_width = 0.0
+cx = 960.0
+cy = 450.0
+flip_x = false
+flip_y = false
+output = "DP-1"
+rotation = 0.0
+type = "clock"
+
+[desktop_widgets.widget.clock_main.settings]
+background = false
+clock_style = "digital"
+color = "primary"
+format = '{:%H:%M}\n{:%A, %-d %B}'
+shadow = true
+
+[dock]
+background_opacity = 1.0
+
+[notification]
+background_opacity = 1.0
+
+[osd]
+background_opacity = 1.0
+
+[shell]
+font_family = "Noto Sans"
+lang = "ru"
+# Встроенный polkit-агент Noctalia (вместо polkit-kde-agent из Plasma).
+polkit_agent = true
+
+[shell.launcher]
+app_grid = true
+
+[theme]
+custom_palette = "stylix"
+mode = "dark"
+source = "custom"
+wallpaper_scheme = "m3-content"
+
+# Нативные обои Noctalia (плагины wallhaven / wallpaper-deck выбирают их
+# через IPC). Погодные эффекты рисуются поверх обоев самим shell'ом.
+[wallpaper]
+enabled = true
+
+[location]
+auto_locate = true
+
+[weather]
+enabled = true
+effects = true
+
+# Активные плагины Noctalia (нативные обои, виджеты и сервисы).
+[plugins]
+enabled = [
+    "noctalia/wallhaven",
+    "noctalia/kaomoji",
+    "noctalia/umbriel-companion",
+    "noctalia/screen_recorder",
+    "noctalia/notes",
+    "ishan0121/wallpaper-deck"
+]

@@ -11,7 +11,8 @@
   };
 
   hardware.nvidia = {
-    open = false;
+    # Открытый kernel-модуль: рекомендуется NVIDIA/nixpkgs для Turing+ (RTX 3060).
+    open = true;
     modesetting.enable = true;
     powerManagement.enable = true;
     nvidiaSettings = true;

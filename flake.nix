@@ -47,11 +47,6 @@
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
 
     luciole.url = "github:noctalia-dev/luciole/cachix";
-
-    we-layerd = {
-      url = "github:Aromatic05/we-layerd";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =

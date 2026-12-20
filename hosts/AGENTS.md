@@ -31,7 +31,7 @@ sudo nixos-rebuild switch --flake .#<name>
 
 | Path | Covers |
 |---|---|
-| `zerg/` | Main desktop: NVMe + LUKS + ext4, Nvidia GPU, KDE Plasma, gaming and AI mixins |
+| `zerg/` | Main desktop: NVMe + LUKS + ext4, Nvidia GPU, Noctalia Shell + Umbriel, gaming and AI mixins |
 | `server-eu/` | European VPS: Hetzner / Aeza EU, direct AI access, Tailscale, T3 Code server |
 | `server-ru/` | Russian VPS: Selectel / Timeweb RU, Multi-Site Caddy, SiteCreator Fleet |
 | `server-template/` | Ready-to-copy boilerplate template for new servers/VPS |

@@ -68,9 +68,6 @@
       kiri
       # bottles
       lutris
-
-      # KDE
-      # kdePackages.karousel
     ]
     ++ (with pkgs-stable; [
       # стабильные версии

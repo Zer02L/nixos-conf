@@ -19,7 +19,7 @@ All `.nix` files under this directory are system-level NixOS configuration owned
 - Add new programs to `programs/`; use `programs/common.nix` for shared packages, dedicated files/directories for complex configs (`steam.nix`, `chromium.nix`, `flclash/`, `wfhelper/`)
 - Add hardware-specific config to `hardware/` (one file per device/driver)
 - User definitions go in `users/`; one file per user
-- Desktop environment modules go in `desktop/`; `foundation.nix` provides common DE dependencies (XWayland), individual files (e.g. `plasma.nix`) add specific DEs
+- Desktop environment modules go in `desktop/`; `foundation.nix` provides common DE dependencies (XWayland, keyring, gvfs), `umbriel.nix` configures Umbriel + portals, `noctalia-greeter.nix` configures the greeter
 - Keep module files focused — one concern per file; merge only when coupling is inherent
 - Use `lib.mkDefault`, `lib.mkIf`, and `lib.mkMerge` for option composition
 - Prefer upstream NixOS modules over manual `environment.systemPackages` when available
@@ -41,5 +41,5 @@ If just validating syntax: `nix eval .#nixosConfigurations.zerg.config.system.bu
 | `hardware/` | GPU drivers (Nvidia), hardware-specific kernel modules |
 | `programs/` | System-wide program packages and program-specific options |
 | `networking/` | DNS, firewall, DHCP, hostname |
-| `desktop/` | Desktop environments (Plasma6/KDE) and DE-specific services (SDDM) |
+| `desktop/` | Desktop foundation (XWayland, keyring, gvfs), Umbriel compositor + portals, Noctalia Greeter |
 | `users/` | System user accounts and groups |

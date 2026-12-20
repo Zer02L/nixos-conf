@@ -37,5 +37,5 @@ Dry build without switching: `home-manager build --flake .#zerg@zerg`
 
 | Path | Covers |
 |---|---|
-| `common/` | Shared home-manager modules: core packages, fish, git, tmux, ghostty, firefox, dotfile symlinks, git-hooks, plasma (window rules via plasma-manager, `plasma.nix`), karousel (Nix-managed KWin tiling in `karousel.nix`, currently disabled), stylix (Stylix theming — Catppuccin Mocha) |
+| `common/` | Shared home-manager modules: core packages, fish, git, tmux, ghostty, firefox, dotfile symlinks, git-hooks, noctalia (Noctalia Shell + Umbriel + Luciole), stylix (Stylix theming — Catppuccin Mocha) |
 | `zerg/` | User `zerg` home config (imports common, sets username/homeDirectory) |
