@@ -23,11 +23,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-QR1ov6/2/3aEVEeh3qhSOeGrsidgrilg+vGkc1F9g9w=",
+            "sha256": "sha256-Z9kLdjXs5bAzCwphB5SZV+Oz/IhoXuI3AIQME8chruU=",
             "type": "url",
-            "url": "https://github.com/lbjlaq/Antigravity-Manager/releases/download/v5.0.6/Antigravity.Tools_5.0.6_amd64.AppImage"
+            "url": "https://github.com/lbjlaq/Antigravity-Manager/releases/download/v5.0.7/Antigravity.Tools_5.0.7_amd64.AppImage"
         },
-        "version": "5.0.6"
+        "version": "5.0.7"
     },
     "artcraft-launcher": {
         "cargoLock": null,
@@ -38,11 +38,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-DpvxlK8dwRHlByDSXKvLapswPPtBYOHiaqHjJi/ZRlw=",
+            "sha256": "sha256-uF1PWOz7fJ2TFeR0lR1HNzxNU/WAvVSV1S+alcFkwO4=",
             "type": "url",
-            "url": "https://github.com/storytold/craft-launcher/releases/download/v0.20.9/artcraft-launcher-0.20.9-linux-x86_64.AppImage"
+            "url": "https://github.com/storytold/craft-launcher/releases/download/v0.21.0/artcraft-launcher-0.21.0-linux-x86_64.AppImage"
         },
-        "version": "0.20.9"
+        "version": "0.21.0"
     },
     "brave": {
         "cargoLock": null,
@@ -53,11 +53,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-jbM7GhDiKXbR9f1fEN5DybnI3EWi3n/NJx4g5t5lA5Y=",
+            "sha256": "sha256-LAZfkaFH3Srt2jjkXinUhaEbvx9Q9B5kQHtPQHVJajY=",
             "type": "url",
-            "url": "https://github.com/brave/brave-browser/releases/download/v1.101.63/brave-browser_1.101.63_amd64.deb"
+            "url": "https://github.com/brave/brave-browser/releases/download/v1.101.67/brave-browser_1.101.67_amd64.deb"
         },
-        "version": "1.101.63"
+        "version": "1.101.67"
     },
     "brave-origin": {
         "cargoLock": null,
@@ -68,11 +68,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-xLr7QrwVnuSV4TQlmzKdY3wvvS5dLPWGG4YxfrX59kg=",
+            "sha256": "sha256-e0qMVE1DN3XjDljZJ/Melk57CYtguMrQ8ehPI0puhIY=",
             "type": "url",
-            "url": "https://github.com/brave/brave-browser/releases/download/v1.101.63/brave-origin_1.101.63_amd64.deb"
+            "url": "https://github.com/brave/brave-browser/releases/download/v1.101.67/brave-origin_1.101.67_amd64.deb"
         },
-        "version": "1.101.63"
+        "version": "1.101.67"
     },
     "creabim": {
         "cargoLock": null,
@@ -128,11 +128,26 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-5FDHqI1UFhWKFdfLFgZiRuJHHOnG4DmFKCpSfanNUlc=",
+            "sha256": "sha256-I73W1ONPJC1c2FnO/LaQRcyV7zehle3iOgare1dbULo=",
             "type": "url",
-            "url": "https://download.runkiri.com/kiri_0.3.2_amd64.deb"
+            "url": "https://download.runkiri.com/kiri_0.3.3_amd64.deb"
         },
-        "version": "0.3.2"
+        "version": "0.3.3"
+    },
+    "kiri-ui": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "kiri-ui",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-wlMXJWYML7NZqLhkwqOsgUjuGzhQRgg8hJ5+xFWIcGI=",
+            "type": "url",
+            "url": "https://download.runkiri.com/kiri-ui_0.3.3_amd64.deb"
+        },
+        "version": "0.3.3"
     },
     "obscura": {
         "cargoLock": null,
@@ -158,11 +173,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-zhhM7VrzhILSC+euXavoCA7xdeMMG+/nzWZniHvSVaM=",
+            "sha256": "sha256-22FELLiS/xV3EkJDIlUSGlatwW+CBNvg9P2NwELjbRQ=",
             "type": "url",
-            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.6.1/omp-linux-x64"
+            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.6/omp-linux-x64"
         },
-        "version": "19.6.1"
+        "version": "19.8.6"
     },
     "opencode": {
         "cargoLock": null,
@@ -173,11 +188,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-RPufs95hHJjqQqH1tfwBaVIET2mvr9OSuG+Ge2QpHe8=",
+            "sha256": "sha256-Zsk5UFovAxJK++RyUBvkGasSxBRYVjrgmTLIvGqlBy4=",
             "type": "url",
-            "url": "https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-linux-x64.tar.gz"
+            "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-linux-x64.tar.gz"
         },
-        "version": "2.5.1"
+        "version": "2.6.6"
     },
     "orca": {
         "cargoLock": null,
@@ -188,11 +203,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-S8hNwKARQzUdYK8ECdPkrdVAs2T/kPNBwewhOYDOmG8=",
+            "sha256": "sha256-5yY+cpDViH/u77obEYEMad7b74pNgxIN66x/CzBc2RE=",
             "type": "url",
-            "url": "https://github.com/stablyai/orca/releases/download/v1.4.310/orca-linux.AppImage"
+            "url": "https://github.com/stablyai/orca/releases/download/v1.4.316/orca-linux.AppImage"
         },
-        "version": "1.4.310"
+        "version": "1.4.316"
     },
     "pandacode": {
         "cargoLock": null,
@@ -203,11 +218,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-aL4Iel+jUPVV+hCiLvDTzKOP4XuicyK/yMV/aGKDuyc=",
+            "sha256": "sha256-Udmb8cvl7GYNQG1EzmZQBXdHbetvOuJhkO+wA1BS4V8=",
             "type": "url",
-            "url": "https://github.com/aicodeking/pandacode/releases/download/v0.3.192/PandaCode-Linux-x86_64.AppImage"
+            "url": "https://github.com/aicodeking/pandacode/releases/download/v0.3.198/PandaCode-Linux-x86_64.AppImage"
         },
-        "version": "0.3.192"
+        "version": "0.3.198"
     },
     "pi-coding-agent": {
         "cargoLock": null,
@@ -248,11 +263,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-Si3dtNZ8Z0wMR0PTbkeDeImCbXcHSY8GdPGLTvAOaLI=",
+            "sha256": "sha256-OAdEhst7QOjiy9f3A0oH+7vxTptVB0veNW8DeaN9wKo=",
             "type": "url",
-            "url": "https://github.com/xingkongliang/skills-manager/releases/download/v1.44.0/skills-manager_1.44.0_amd64.AppImage"
+            "url": "https://github.com/xingkongliang/skills-manager/releases/download/v1.46.0/skills-manager_1.46.0_amd64.AppImage"
         },
-        "version": "1.44.0"
+        "version": "1.46.0"
     },
     "t3-cli": {
         "cargoLock": null,
@@ -263,11 +278,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-8bp+86ZAEmz9/9Mo4t28PWNKolEYmInxCyJCpIHUE8o=",
+            "sha256": "sha256-v09ftCfMxE2YD2eIQlL+vI809ZAqwHc0wcrCsrM/My4=",
             "type": "url",
-            "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/t3-0.1.16-linux-x64.tar.gz"
+            "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17/t3-0.1.17-linux-x64.tar.gz"
         },
-        "version": "0.1.16"
+        "version": "0.1.17"
     },
     "t3-cli-nightly": {
         "cargoLock": null,
@@ -278,11 +293,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-k53eRIwxLMdgkwzFjQy/p86Vspko5jF3ddzm5b8Z6YM=",
+            "sha256": "sha256-IZx26Q5MEHcDse9/o4jjmp7hnvfSx3XPz7mfW1LU2ns=",
             "type": "url",
-            "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17-nightly.20261214.6214/t3-0.1.17-nightly.20261214.6214-linux-x64.tar.gz"
+            "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.18-nightly.20261221.6559/t3-0.1.18-nightly.20261221.6559-linux-x64.tar.gz"
         },
-        "version": "0.1.17-nightly.20261214.6214"
+        "version": "0.1.18-nightly.20261221.6559"
     },
     "t3code": {
         "cargoLock": null,
@@ -293,11 +308,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-oqwwCLMzUkfsCX0+CdCMr0POcYf9QPRvkw8NTkMTyN4=",
+            "sha256": "sha256-67R2dUYUDPCPjzburJWLuHbGrtzrTfgPJbe0qOvj5O8=",
             "type": "url",
-            "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/T3-Code-x86_64.AppImage"
+            "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17/T3-Code-x86_64.AppImage"
         },
-        "version": "0.1.16"
+        "version": "0.1.17"
     },
     "t3code-nightly": {
         "cargoLock": null,
@@ -308,11 +323,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-/tjzbiu0E1c3mPyd7GdehEGBep7wEgcWprV9T+sgHAo=",
+            "sha256": "sha256-t2al/Es1EJL6m6dGS14yo5dASDLhEsdUACRdd0v0IUk=",
             "type": "url",
-            "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17-nightly.20261214.6214/T3-Code-Nightly-x86_64.AppImage"
+            "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.18-nightly.20261221.6559/T3-Code-Nightly-x86_64.AppImage"
         },
-        "version": "0.1.17-nightly.20261214.6214"
+        "version": "0.1.18-nightly.20261221.6559"
     },
     "wfhelper": {
         "cargoLock": null,

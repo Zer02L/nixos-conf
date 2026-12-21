@@ -94,8 +94,13 @@ src.github = "libracoder/kiri"
 src.prefix = "v"
 fetch.url = "https://download.runkiri.com/kiri_$ver_amd64.deb"
 
+[kiri-ui]
+src.github = "libracoder/kiri"
+src.prefix = "v"
+fetch.url = "https://download.runkiri.com/kiri-ui_$ver_amd64.deb"
+
 [opencode]
-src.github_tag = "anomalyco/opencode"
+src.github = "anomalyco/opencode"
 src.prefix = "v"
 fetch.url = "https://github.com/anomalyco/opencode/releases/download/v$ver/opencode-linux-x64.tar.gz"
 

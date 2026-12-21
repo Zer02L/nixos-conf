@@ -26,10 +26,10 @@ mirrored = true
 show_when_idle = false
 
 [desktop_widgets.widget.clock_main]
-box_height = 0.0
-box_width = 0.0
+box_height = 234.0
+box_width = 234.0
 cx = 960.0
-cy = 450.0
+cy = 794.0
 flip_x = false
 flip_y = false
 output = "DP-1"
@@ -38,10 +38,31 @@ type = "clock"
 
 [desktop_widgets.widget.clock_main.settings]
 background = false
+circle = false
+clock_style = "analog"
+color = "#e5d5b7"
+shadow = false
+show_seconds = true
+
+[desktop_widgets.widget.clock_date]
+box_height = 36.0
+box_width = 380.0
+cx = 960.0
+cy = 948.0
+flip_x = false
+flip_y = false
+output = "DP-1"
+rotation = 0.0
+type = "clock"
+
+[desktop_widgets.widget.clock_date.settings]
+background = false
+center_text = true
 clock_style = "digital"
-color = "primary"
-format = '{:%H:%M}\n{:%A, %-d %B}'
-shadow = true
+color = "#c6b79f"
+font_family = "Noto Serif"
+format = '{:%A · %-d %B}'
+shadow = false
 
 [dock]
 background_opacity = 1.0
