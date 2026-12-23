@@ -44,6 +44,9 @@
       # pandacode (aicodeking/pandacode via nvfetcher)
       pandacode
 
+      # Agent Zero Lite desktop app (agent0ai/a0lite-app via nvfetcher)
+      a0lite-app
+
       # artcraft-launcher (storytold/craft-launcher via nvfetcher)
       artcraft-launcher
 

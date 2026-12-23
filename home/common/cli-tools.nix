@@ -35,5 +35,11 @@
 
     # OpenCode CLI - AI coding agent for the terminal
     opencode
+
+    # Agent Zero Lite CLI (a0lite / a0)
+    a0lite
+
+    # Pi Roam server and machine agent (pi-roam / pi-env)
+    pi-roam
   ];
 }

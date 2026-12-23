@@ -43,6 +43,9 @@ in
         orca-ide = pkgsWithCustom.orca-ide;
         skills-manager = pkgsWithCustom.skills-manager;
         pandacode = pkgsWithCustom.pandacode;
+        a0lite = pkgsWithCustom.a0lite;
+        a0lite-app = pkgsWithCustom.a0lite-app;
+        pi-roam = pkgsWithCustom.pi-roam;
       };
     };
 }

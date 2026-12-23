@@ -6,6 +6,22 @@
   dockerTools,
 }:
 {
+  a0lite = {
+    pname = "a0lite";
+    version = "0.19.0";
+    src = fetchurl {
+      url = "https://github.com/agent0ai/a0lite/archive/refs/tags/v0.19.0.tar.gz";
+      sha256 = "sha256-ExoL0kc9N0SwCYYK+aHG3E42dV7e1IjKJFlNwaWvEKw=";
+    };
+  };
+  a0lite-app = {
+    pname = "a0lite-app";
+    version = "5.2.0";
+    src = fetchurl {
+      url = "https://github.com/agent0ai/a0lite-app/releases/download/v5.2.0/A0-Lite-linux-x64.AppImage";
+      sha256 = "sha256-Fz2E7AIZwmi9lsdwelj8vHGK6rZJX6MLUctvh5WpleU=";
+    };
+  };
   amethyst-mod-manager = {
     pname = "amethyst-mod-manager";
     version = "2.6.5";

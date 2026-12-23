@@ -119,4 +119,14 @@ src.github = "aicodeking/pandacode"
 src.prefix = "v"
 fetch.url = "https://github.com/aicodeking/pandacode/releases/download/v$ver/PandaCode-Linux-x86_64.AppImage"
 
+[a0lite]
+src.github = "agent0ai/a0lite"
+src.prefix = "v"
+fetch.url = "https://github.com/agent0ai/a0lite/archive/refs/tags/v$ver.tar.gz"
+
+[a0lite-app]
+src.github = "agent0ai/a0lite-app"
+src.prefix = "v"
+fetch.url = "https://github.com/agent0ai/a0lite-app/releases/download/v$ver/A0-Lite-linux-x64.AppImage"
+
 

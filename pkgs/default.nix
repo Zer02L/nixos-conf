@@ -35,6 +35,9 @@ in
   orca-ide = final.orca;
   skills-manager = final.callPackage ./skills-manager.nix { inherit sources; };
   pandacode = final.callPackage ./pandacode.nix { inherit sources; };
+  a0lite = final.callPackage ./a0lite.nix { inherit sources; };
+  a0lite-app = final.callPackage ./a0lite-app.nix { inherit sources; };
+  pi-roam = final.callPackage ./pi-roam.nix { };
 
   # Electron 45 removed global Buffer from sandboxed preload scripts, breaking
   # r2modman 3.2.21 (`window.node.buffer.from` -> `Buffer.from` during mod downloads).
