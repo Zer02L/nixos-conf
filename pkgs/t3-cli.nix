@@ -11,7 +11,7 @@ let
     sourceRoot = ".";
     installPhase = ''
       mkdir -p $out
-      srcDir=$(find . -maxdepth 1 -type d -name "t3-*-linux-x64" | head -n1)
+      srcDir=$(find . -maxdepth 1 -type d -name "t3*-linux-*" | head -n1)
       if [ -z "$srcDir" ]; then
         srcDir="."
       fi

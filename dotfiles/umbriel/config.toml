@@ -140,7 +140,7 @@ dim_behind = 0.35
 
 # Стол 1: Терминал и консольные утилиты
 [[window_rule]]
-match = { app_id = "^(ghostty|com\\.mitchellh\\.ghostty|kitty|Alacritty|foot)$" }
+match = { app_id = "^(ghostty|com\\.mitchellh\\.ghostty|Alacritty|foot)$" }
 default_workspace = 1
 
 # Стол 2: Браузеры

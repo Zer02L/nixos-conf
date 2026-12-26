@@ -4,10 +4,22 @@ let
   sources = final.callPackage ../_sources/generated.nix { };
 in
 {
-  t3code = final.callPackage ./t3code.nix { inherit sources; sourceKey = "t3code"; };
-  t3code-nightly = final.callPackage ./t3code.nix { inherit sources; sourceKey = "t3code-nightly"; };
-  t3-cli = final.callPackage ./t3-cli.nix { inherit sources; sourceKey = "t3-cli"; };
-  t3-cli-nightly = final.callPackage ./t3-cli.nix { inherit sources; sourceKey = "t3-cli-nightly"; };
+  t3code = final.callPackage ./t3code.nix {
+    inherit sources;
+    sourceKey = "t3code";
+  };
+  t3code-nightly = final.callPackage ./t3code.nix {
+    inherit sources;
+    sourceKey = "t3code-nightly";
+  };
+  t3-cli = final.callPackage ./t3-cli.nix {
+    inherit sources;
+    sourceKey = "t3-cli";
+  };
+  t3-cli-nightly = final.callPackage ./t3-cli.nix {
+    inherit sources;
+    sourceKey = "t3-cli-nightly";
+  };
   omp = final.callPackage ./omp.nix { inherit sources; };
   amethyst-mod-manager = final.callPackage ./amethyst-mod-manager.nix { inherit sources; };
   mkTauriAppImage = final.callPackage ./mkTauriAppImage.nix { };
@@ -38,6 +50,10 @@ in
   a0lite = final.callPackage ./a0lite.nix { inherit sources; };
   a0lite-app = final.callPackage ./a0lite-app.nix { inherit sources; };
   pi-roam = final.callPackage ./pi-roam.nix { };
+  ytm-rs = final.callPackage ./ytm-rs.nix { inherit sources; };
+  wails3 = final.callPackage ./wails3.nix { inherit sources; };
+  rscode = final.callPackage ./rscode.nix { inherit sources; };
+  purpleflow = final.callPackage ./purpleflow.nix { inherit sources; };
 
   # Electron 45 removed global Buffer from sandboxed preload scripts, breaking
   # r2modman 3.2.21 (`window.node.buffer.from` -> `Buffer.from` during mod downloads).

@@ -6,7 +6,15 @@
 , dockerTools
 , makeWrapper
 , python3
-, sources ? import ../_sources/generated.nix { inherit fetchgit fetchurl fetchFromGitHub dockerTools; }
+, sources ? import ../_sources/generated.nix {
+    inherit
+      fetchgit
+      fetchurl
+      fetchFromGitHub
+      dockerTools
+      ;
+  }
+,
 }:
 
 let
@@ -40,7 +48,6 @@ stdenv.mkDerivation {
 
         share_dir="$out/opt/amethyst-mod-manager/share/amethyst-mod-manager"
         chmod u+w \
-          "$share_dir/Utils/deployment/root.py" \
           "$share_dir/Utils/deployment/shared.py" \
           "$share_dir/app_bootstrap.py" \
           "$share_dir/Nexus/nxm_handler.py" \
@@ -62,45 +69,6 @@ stdenv.mkDerivation {
         updated = text.replace(old, new, 1)
         ast.parse(updated, filename=str(path))
         path.write_text(updated, encoding="utf-8")
-
-    # Patch A: never rmtree non-empty created_dirs during root restore.
-    patch_exact(
-        "Utils/deployment/root.py",
-        """    # Wipe entire top-level directories we freshly created - removes any
-        # game-generated files written into them after deploy.
-        for dir_name in created_dirs:
-            if ".." in dir_name or "/" in dir_name or "\\\\" in dir_name:
-                _log(f"  SKIP: path traversal blocked - {dir_name}/")
-                continue
-            d = game_root / dir_name
-            if not _path_under_root(d, game_root):
-                _log(f"  SKIP: path traversal blocked - {dir_name}/")
-                continue
-            if d.is_dir():
-                shutil.rmtree(d, ignore_errors=True)
-                _log(f"  Removed created directory {dir_name}/")""",
-        """    # Prune only empty directories under top-level dirs we created - never
-        # rmtree non-empty dirs, because Steam updates/verifies can populate them
-        # with vanilla game files after deploy.
-        for dir_name in created_dirs:
-            if ".." in dir_name or "/" in dir_name or "\\\\" in dir_name:
-                _log(f"  SKIP: path traversal blocked - {dir_name}/")
-                continue
-            d = game_root / dir_name
-            if not _path_under_root(d, game_root):
-                _log(f"  SKIP: path traversal blocked - {dir_name}/")
-                continue
-            if d.is_dir() and not d.is_symlink():
-                for _walk_root, _walk_dirs, _walk_files in os.walk(d, topdown=False):
-                    try:
-                        os.rmdir(_walk_root)
-                    except OSError:
-                        pass
-                if not d.exists():
-                    _log(f"  Removed empty created directory {dir_name}/")
-                else:
-                    _log(f"  SKIP: created directory {dir_name}/ is not empty - leaving untouched.")""",
-    )
 
     # Patch B: refuse to sweep large updates/verifies out of game_root as runtime files.
     patch_exact(

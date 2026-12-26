@@ -18,7 +18,10 @@ in
         "ftrace"
         "audit"
       ];
-      default = "ebpf";
+      # TODO: revert to `default = "ebpf";` once nixpkgs fixes opensnitch_ebpf under LLVM 23.
+      # Workaround: opensnitch_ebpf-1.8.0-7.4 crashes llc (LLVM 23.1.7)
+      # due to x86_64 vs BPF DataLayout mismatch in opensnitch-dns.bc.
+      default = "proc";
       description = ''
         Process monitoring method used by opensnitchd.
         Fallback to "proc" if a newer kernel breaks opensnitch-ebpf builds.

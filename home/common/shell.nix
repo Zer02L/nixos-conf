@@ -52,17 +52,6 @@
   # 2. ТЕРМИНАЛЫ
   # ============================================================
 
-  # --- Kitty ---
-  programs.kitty = {
-    enable = true;
-    # Интеграция с fish для корректной работы shell integration
-    shellIntegration.enableFishIntegration = true;
-    settings = {
-      # Указываем fish как оболочку по умолчанию для Kitty
-      shell = "${pkgs.fish}/bin/fish";
-    };
-  };
-
   # --- Ghostty ---
   programs.ghostty = {
     enable = true;

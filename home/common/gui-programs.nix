@@ -11,6 +11,7 @@
     [
 
       # media
+      ytm-rs # Aeri — native YouTube Music client (grapedjuice/ytm-rs via nvfetcher)
       mpv
       obs-studio
       obs-studio-plugins.obs-vkcapture # захват игр (Vulkan/OpenGL) на Wayland
@@ -31,6 +32,11 @@
       # editors
       zed-editor
       vscode
+      # rscode (rokartur/rscode via nvfetcher)
+      rscode
+
+      # purpleflow (PurpleSchool/purpleflow via nvfetcher)
+      purpleflow
       #
       # opencode-desktop
       # opencode

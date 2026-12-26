@@ -41,5 +41,8 @@
 
     # Pi Roam server and machine agent (pi-roam / pi-env)
     pi-roam
+
+    # Wails v3 desktop app CLI (Go + GTK4/WebKitGTK 6.0)
+    wails3
   ];
 }

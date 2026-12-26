@@ -8,11 +8,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-ExoL0kc9N0SwCYYK+aHG3E42dV7e1IjKJFlNwaWvEKw=",
+            "sha256": "sha256-MBVt0rFICyFywDIldwUPxAznsNbZtSWkYxaE+QvPSY0=",
             "type": "url",
-            "url": "https://github.com/agent0ai/a0lite/archive/refs/tags/v0.19.0.tar.gz"
+            "url": "https://github.com/agent0ai/a0lite/archive/refs/tags/v0.20.1.tar.gz"
         },
-        "version": "0.19.0"
+        "version": "0.20.1"
     },
     "a0lite-app": {
         "cargoLock": null,
@@ -25,9 +25,9 @@
             "name": null,
             "sha256": "sha256-Fz2E7AIZwmi9lsdwelj8vHGK6rZJX6MLUctvh5WpleU=",
             "type": "url",
-            "url": "https://github.com/agent0ai/a0lite-app/releases/download/v5.2.0/A0-Lite-linux-x64.AppImage"
+            "url": "https://github.com/agent0ai/a0lite-app/releases/download/v5.2.1/A0-Lite-linux-x64.AppImage"
         },
-        "version": "5.2.0"
+        "version": "5.2.1"
     },
     "amethyst-mod-manager": {
         "cargoLock": null,
@@ -38,11 +38,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-8DonwsCKZS2YC7cq2aQhn+AjH6d0Mpr4q+WBcRBbY+E=",
+            "sha256": "sha256-Z/f6IJELULL50SBGKmTkSpMRo/khxSZqGN7lU7PIoDk=",
             "type": "url",
-            "url": "https://github.com/ChrisDKN/Amethyst-Mod-Manager/releases/download/v2.6.5/AmethystModManager-2.6.5-x86_64.AppImage"
+            "url": "https://github.com/ChrisDKN/Amethyst-Mod-Manager/releases/download/v2.6.6/AmethystModManager-2.6.6-x86_64.AppImage"
         },
-        "version": "2.6.5"
+        "version": "2.6.6"
     },
     "antigravity-manager": {
         "cargoLock": null,
@@ -53,11 +53,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-Z9kLdjXs5bAzCwphB5SZV+Oz/IhoXuI3AIQME8chruU=",
+            "sha256": "sha256-8+V6mFRY0xIREEOH7flLb1n1a17GabNsLGMxYS0gNp4=",
             "type": "url",
-            "url": "https://github.com/lbjlaq/Antigravity-Manager/releases/download/v5.0.7/Antigravity.Tools_5.0.7_amd64.AppImage"
+            "url": "https://github.com/lbjlaq/Antigravity-Manager/releases/download/v5.0.8/Antigravity.Tools_5.0.8_amd64.AppImage"
         },
-        "version": "5.0.7"
+        "version": "5.0.8"
     },
     "artcraft-launcher": {
         "cargoLock": null,
@@ -68,11 +68,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-uF1PWOz7fJ2TFeR0lR1HNzxNU/WAvVSV1S+alcFkwO4=",
+            "sha256": "sha256-ejqW+LmheCP33godTjUvVkhALAN47xPQYzt6XJay/FY=",
             "type": "url",
-            "url": "https://github.com/storytold/craft-launcher/releases/download/v0.21.0/artcraft-launcher-0.21.0-linux-x86_64.AppImage"
+            "url": "https://github.com/storytold/craft-launcher/releases/download/v0.21.2/artcraft-launcher-0.21.2-linux-x86_64.AppImage"
         },
-        "version": "0.21.0"
+        "version": "0.21.2"
     },
     "brave": {
         "cargoLock": null,
@@ -83,11 +83,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-LAZfkaFH3Srt2jjkXinUhaEbvx9Q9B5kQHtPQHVJajY=",
+            "sha256": "sha256-tCzUSlAAXEuul3nOY3YFEzZyLaPeBnL7UmDZxHKgyyU=",
             "type": "url",
-            "url": "https://github.com/brave/brave-browser/releases/download/v1.101.67/brave-browser_1.101.67_amd64.deb"
+            "url": "https://github.com/brave/brave-browser/releases/download/v1.101.68/brave-browser_1.101.68_amd64.deb"
         },
-        "version": "1.101.67"
+        "version": "1.101.68"
     },
     "brave-origin": {
         "cargoLock": null,
@@ -98,11 +98,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-e0qMVE1DN3XjDljZJ/Melk57CYtguMrQ8ehPI0puhIY=",
+            "sha256": "sha256-qlt/Qy4VhN+QamFhoxRrMHM3zRCNCjZOHBr6KtAMhs8=",
             "type": "url",
-            "url": "https://github.com/brave/brave-browser/releases/download/v1.101.67/brave-origin_1.101.67_amd64.deb"
+            "url": "https://github.com/brave/brave-browser/releases/download/v1.101.68/brave-origin_1.101.68_amd64.deb"
         },
-        "version": "1.101.67"
+        "version": "1.101.68"
     },
     "creabim": {
         "cargoLock": null,
@@ -158,11 +158,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-I73W1ONPJC1c2FnO/LaQRcyV7zehle3iOgare1dbULo=",
+            "sha256": "sha256-4keX0KizelTs7W6DgQPO4bYIFUGP/VKnG4UNGSGY5EQ=",
             "type": "url",
-            "url": "https://download.runkiri.com/kiri_0.3.3_amd64.deb"
+            "url": "https://download.runkiri.com/kiri_0.3.4_amd64.deb"
         },
-        "version": "0.3.3"
+        "version": "0.3.4"
     },
     "kiri-ui": {
         "cargoLock": null,
@@ -173,11 +173,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-wlMXJWYML7NZqLhkwqOsgUjuGzhQRgg8hJ5+xFWIcGI=",
+            "sha256": "sha256-mh0QlZo+tipDiIw3FJ7Jk7qqu0nqPFQcRZB5VqHMyyo=",
             "type": "url",
-            "url": "https://download.runkiri.com/kiri-ui_0.3.3_amd64.deb"
+            "url": "https://download.runkiri.com/kiri-ui_0.3.4_amd64.deb"
         },
-        "version": "0.3.3"
+        "version": "0.3.4"
     },
     "obscura": {
         "cargoLock": null,
@@ -203,11 +203,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-22FELLiS/xV3EkJDIlUSGlatwW+CBNvg9P2NwELjbRQ=",
+            "sha256": "sha256-kTg8rJvuYP9cTIQ0pBIXZoKMSx4mOcXvTgqFY3xqclo=",
             "type": "url",
-            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.6/omp-linux-x64"
+            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.14/omp-linux-x64"
         },
-        "version": "19.8.6"
+        "version": "19.8.14"
     },
     "opencode": {
         "cargoLock": null,
@@ -218,11 +218,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-Zsk5UFovAxJK++RyUBvkGasSxBRYVjrgmTLIvGqlBy4=",
+            "sha256": "sha256-Uoyo8x4SYKwS46GJgidjf+xSVP0ChvC1bb50C4uochc=",
             "type": "url",
-            "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-linux-x64.tar.gz"
+            "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-linux-x64.tar.gz"
         },
-        "version": "2.6.6"
+        "version": "2.6.7"
     },
     "orca": {
         "cargoLock": null,
@@ -233,11 +233,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-5yY+cpDViH/u77obEYEMad7b74pNgxIN66x/CzBc2RE=",
+            "sha256": "sha256-Ef4Ujr7frUE7wo/hqVnevVw2mUHGpHKldPMTdh4rYII=",
             "type": "url",
-            "url": "https://github.com/stablyai/orca/releases/download/v1.4.316/orca-linux.AppImage"
+            "url": "https://github.com/stablyai/orca/releases/download/v1.4.322/orca-linux.AppImage"
         },
-        "version": "1.4.316"
+        "version": "1.4.322"
     },
     "pandacode": {
         "cargoLock": null,
@@ -248,11 +248,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-Udmb8cvl7GYNQG1EzmZQBXdHbetvOuJhkO+wA1BS4V8=",
+            "sha256": "sha256-oDkoY5KqtU9MOZMeQxvuFAgDEP8zWkXrm2M89549Osw=",
             "type": "url",
-            "url": "https://github.com/aicodeking/pandacode/releases/download/v0.3.198/PandaCode-Linux-x86_64.AppImage"
+            "url": "https://github.com/aicodeking/pandacode/releases/download/v0.3.199/PandaCode-Linux-x86_64.AppImage"
         },
-        "version": "0.3.198"
+        "version": "0.3.199"
     },
     "pi-coding-agent": {
         "cargoLock": null,
@@ -263,11 +263,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-nTq2PIj5l0t0UmsgZZL1Cy725YWKUBbRdKAjSyimvYI=",
+            "sha256": "sha256-NH4vnyoz7KCLYFh+In6pJidyvx80Rwipt/wx99K8tro=",
             "type": "url",
-            "url": "https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-linux-x64.tar.gz"
+            "url": "https://github.com/earendil-works/pi/releases/download/v1.11.0/pi-linux-x64.tar.gz"
         },
-        "version": "1.10.0"
+        "version": "1.11.0"
     },
     "protonup-rs": {
         "cargoLock": null,
@@ -284,6 +284,36 @@
         },
         "version": "0.16.0"
     },
+    "purpleflow": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "purpleflow",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-8VsOiX4d4x9DqH3tYmJ8k0ppT1qh1FFODcGEmpW6mCQ=",
+            "type": "url",
+            "url": "https://github.com/PurpleSchool/purpleflow/releases/download/0.18.0/PurpleFlow-0.18.0-amd64.deb"
+        },
+        "version": "0.18.0"
+    },
+    "rscode": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "rscode",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-+OLbg0r/c0Nv2nEWpTtcMIuAMQAE/lPcomkkTOGHOkM=",
+            "type": "url",
+            "url": "https://github.com/rokartur/rscode/releases/download/v1.151.0.5/RSCode-1.151.0.5-linux-x64.tar.gz"
+        },
+        "version": "1.151.0.5"
+    },
     "skills-manager": {
         "cargoLock": null,
         "date": null,
@@ -293,11 +323,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-OAdEhst7QOjiy9f3A0oH+7vxTptVB0veNW8DeaN9wKo=",
+            "sha256": "sha256-5hc/UqPjXsNuV70Fm8X6H32BqBPQk0cPO3k+oW6FxBA=",
             "type": "url",
-            "url": "https://github.com/xingkongliang/skills-manager/releases/download/v1.46.0/skills-manager_1.46.0_amd64.AppImage"
+            "url": "https://github.com/xingkongliang/skills-manager/releases/download/v1.49.0/skills-manager_1.49.0_amd64.AppImage"
         },
-        "version": "1.46.0"
+        "version": "1.49.0"
     },
     "t3-cli": {
         "cargoLock": null,
@@ -323,11 +353,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-IZx26Q5MEHcDse9/o4jjmp7hnvfSx3XPz7mfW1LU2ns=",
+            "sha256": "sha256-zCemRhz3VDigxBGh2pah5bU+rUU1qlvFHV7JnEuyMPE=",
             "type": "url",
-            "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.18-nightly.20261221.6559/t3-0.1.18-nightly.20261221.6559-linux-x64.tar.gz"
+            "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.18-nightly.20261225.6761/t3-0.1.18-nightly.20261225.6761-linux-x64.tar.gz"
         },
-        "version": "0.1.18-nightly.20261221.6559"
+        "version": "0.1.18-nightly.20261225.6761"
     },
     "t3code": {
         "cargoLock": null,
@@ -353,11 +383,26 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-t2al/Es1EJL6m6dGS14yo5dASDLhEsdUACRdd0v0IUk=",
+            "sha256": "sha256-gJ1jNURQG+SvPTowEZyzbsU/fjPzQP8MrI4oF2AbLT0=",
             "type": "url",
-            "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.18-nightly.20261221.6559/T3-Code-Nightly-x86_64.AppImage"
+            "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.18-nightly.20261225.6761/T3-Code-Nightly-x86_64.AppImage"
         },
-        "version": "0.1.18-nightly.20261221.6559"
+        "version": "0.1.18-nightly.20261225.6761"
+    },
+    "wails3": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "wails3",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-heAIvN2V4ZqwznHOag3ZenhQqp/0A+Og79b4zYwOh4Y=",
+            "type": "url",
+            "url": "https://github.com/wailsapp/wails/archive/refs/tags/v3.2.0.tar.gz"
+        },
+        "version": "3.2.0"
     },
     "wfhelper": {
         "cargoLock": null,
@@ -373,5 +418,20 @@
             "url": "https://github.com/WFHelper/WFHelper/releases/download/v2.1.1/WFHelper-2.1.1.AppImage"
         },
         "version": "2.1.1"
+    },
+    "ytm-rs": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "ytm-rs",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-zO4pWaVKgD13TIfO6GVb6A5Hn+QHrtTWe/SuN2HuCYg=",
+            "type": "url",
+            "url": "https://github.com/grapedjuice/ytm-rs/releases/download/v0.5.0/ytm-rs-0.5.0-linux-x86_64.tar.gz"
+        },
+        "version": "0.5.0"
     }
 }

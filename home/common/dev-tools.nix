@@ -1,6 +1,7 @@
 { config
 , lib
 , pkgs
+, pkgs-stable
 , inputs
 , ...
 }:
@@ -65,7 +66,7 @@ in
     '')
 
     typescript-language-server
-    vue-language-server
+    pkgs-stable.vue-language-server # temporarily pinned to stable while unstable vue-language-server-3.3.14 builds with insecure pnpm-11.27.0 (CVE-2026-151531/151532)
     tailwindcss-language-server
 
     prettier
@@ -102,7 +103,9 @@ in
     # antigravity-cli
 
     # Dev environments
-    devenv
+    # Temporary workaround: unstable devenv 2.4.0 fails to build against libgit2_2 (2.0.0)
+    # via nixVersions.nixComponents_git; use cached pkgs-stable.devenv (2.1.2) to avoid compiling.
+    pkgs-stable.devenv
 
     # Вместо Docker используется Podman (настроен в modules/services/podman.nix с dockerCompat и dockerSocket)
     # docker

@@ -129,4 +129,24 @@ src.github = "agent0ai/a0lite-app"
 src.prefix = "v"
 fetch.url = "https://github.com/agent0ai/a0lite-app/releases/download/v$ver/A0-Lite-linux-x64.AppImage"
 
+[ytm-rs]
+src.github = "grapedjuice/ytm-rs"
+src.prefix = "v"
+fetch.url = "https://github.com/grapedjuice/ytm-rs/releases/download/v$ver/ytm-rs-$ver-linux-x86_64.tar.gz"
+
+[wails3]
+src.github_tag = "wailsapp/wails"
+src.prefix = "v"
+src.include_regex = "^v3\\.[0-9]+\\.[0-9]+$"
+fetch.url = "https://github.com/wailsapp/wails/archive/refs/tags/v$ver.tar.gz"
+
+[rscode]
+src.github = "rokartur/rscode"
+src.prefix = "v"
+fetch.url = "https://github.com/rokartur/rscode/releases/download/v$ver/RSCode-$ver-linux-x64.tar.gz"
+
+[purpleflow]
+src.github = "PurpleSchool/purpleflow"
+fetch.url = "https://github.com/PurpleSchool/purpleflow/releases/download/$ver/PurpleFlow-$ver-amd64.deb"
+
 

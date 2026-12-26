@@ -46,6 +46,10 @@ in
         a0lite = pkgsWithCustom.a0lite;
         a0lite-app = pkgsWithCustom.a0lite-app;
         pi-roam = pkgsWithCustom.pi-roam;
+        ytm-rs = pkgsWithCustom.ytm-rs;
+        wails3 = pkgsWithCustom.wails3;
+        rscode = pkgsWithCustom.rscode;
+        purpleflow = pkgsWithCustom.purpleflow;
       };
     };
 }
