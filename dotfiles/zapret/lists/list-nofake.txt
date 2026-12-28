@@ -33,4 +33,6 @@ playfab.com
 unity3d.com
 vivox.com
 epicgames.net
+hydrapi.net
+saber3d.net
 

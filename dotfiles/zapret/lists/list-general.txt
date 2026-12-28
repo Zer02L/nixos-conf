@@ -47,3 +47,5 @@ discordpartygames.com
 discordsays.com
 discordsez.com
 discordstatus.com
+hammerandchisel.zendesk.com
+vencord.dev

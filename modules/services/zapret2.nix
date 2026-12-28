@@ -40,7 +40,9 @@ let
       "cloudfront.net"
       "prismray.io"
       "hydragameservices.io"
+      "hydrapi.net"
       "saber.games"
+      "saber3d.net"
       "tripwireinteractive.net"
       "epicgames.dev"
       "epicgames.com"
@@ -413,7 +415,7 @@ in
             "--hostlist=${privateIncludePath}"
             "--hostlist-exclude=${privateExcludePath}"
             "--lua-desync=fake:blob=fake_default_tls:tcp_ts=-1000:repeats=1"
-            "--lua-desync=fakedsplit:pos=1,midsld:tcp_ts=-1000"
+            "--lua-desync=fakedsplit:pos=midsld:tcp_ts=-1000"
           ];
         };
 
@@ -429,7 +431,7 @@ in
             "--payload=tls_client_hello"
             "--hostlist-exclude=${privateExcludePath}"
             "--lua-desync=fake:blob=fake_default_tls:tcp_ts=-1000:repeats=1"
-            "--lua-desync=fakedsplit:pos=1,midsld:tcp_ts=-1000"
+            "--lua-desync=fakedsplit:pos=midsld:tcp_ts=-1000"
           ];
         };
 
