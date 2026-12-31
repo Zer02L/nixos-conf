@@ -84,21 +84,14 @@
         "includeAllWorkspaceSymbols": false,
       },
     },
-    "nil": {
-      "binary": {
-        // nil установлен через home-manager, но FHS-окружение zed-editor-fhs
-        // не видит ~/.nix-profile/bin — указываем явно.
-        "path": "/home/zerg/.nix-profile/bin/nil"
-      }
-    },
     "nixd": {
-      "disabled": true,
+      "disabled": false,
     },
   },
   // ── Language-Specific ─────────────────────────────────────────────────
   "languages": {
     "Nix": {
-      "language_servers": ["nil", "..."],
+      "language_servers": ["nixd", "..."],
       "format_on_save": "on",
       "formatter": {
         "external": {

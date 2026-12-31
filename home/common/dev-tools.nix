@@ -26,7 +26,6 @@ in
     stylua
 
     # Nix
-    nil
     nixd
     nixfmt
     nvfetcher
@@ -47,6 +46,7 @@ in
     # Rust
     rustToolchain
     cargo-tauri
+    cargo-fframes
     obscura
 
     # Go
@@ -54,6 +54,10 @@ in
     gopls
     gotools
     golangci-lint
+
+    # Blood
+    blood
+    bloodshot
 
     # JavaScript / TypeScript runtimes & package managers
     nodejs_26
@@ -69,7 +73,6 @@ in
     pkgs-stable.vue-language-server # temporarily pinned to stable while unstable vue-language-server-3.3.14 builds with insecure pnpm-11.27.0 (CVE-2026-151531/151532)
     tailwindcss-language-server
 
-    prettier
     oxlint
     oxfmt
 
@@ -97,7 +100,6 @@ in
 
     # Ai Dev tooling
     openspec
-    codex
     codebuff
     # antigravity
     # antigravity-cli

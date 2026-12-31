@@ -50,6 +50,9 @@ in
         wails3 = pkgsWithCustom.wails3;
         rscode = pkgsWithCustom.rscode;
         purpleflow = pkgsWithCustom.purpleflow;
+        blood = pkgsWithCustom.blood;
+        bloodshot = pkgsWithCustom.bloodshot;
+        cargo-fframes = pkgsWithCustom.cargo-fframes;
       };
     };
 }

@@ -33,6 +33,10 @@
     allowUnfree = true;
   };
 
+  environment.systemPackages = [
+    pkgs.cachix
+  ];
+
   # nh — Nix Helper
   programs.nh = {
     enable = true;

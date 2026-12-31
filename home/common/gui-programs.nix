@@ -26,12 +26,11 @@
       obsidian
 
       # browsers (nvfetcher)
-      brave
+      # brave настроен в modules/programs/chromium.nix (с обёрткой и флагами Wayland)
       brave-origin
 
       # editors
       zed-editor
-      vscode
       # rscode (rokartur/rscode via nvfetcher)
       rscode
 

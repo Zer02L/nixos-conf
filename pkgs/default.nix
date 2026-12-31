@@ -54,6 +54,9 @@ in
   wails3 = final.callPackage ./wails3.nix { inherit sources; };
   rscode = final.callPackage ./rscode.nix { inherit sources; };
   purpleflow = final.callPackage ./purpleflow.nix { inherit sources; };
+  blood = final.callPackage ./blood.nix { inherit sources; };
+  bloodshot = final.callPackage ./bloodshot.nix { inherit sources; };
+  cargo-fframes = final.callPackage ./cargo-fframes.nix { inherit sources; };
 
   # Electron 45 removed global Buffer from sandboxed preload scripts, breaking
   # r2modman 3.2.21 (`window.node.buffer.from` -> `Buffer.from` during mod downloads).

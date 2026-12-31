@@ -6,6 +6,7 @@
     ../modules/nix.nix
     ../modules/networking/base.nix
     ../modules/services/zram.nix
+    ../modules/services/ncro.nix
     ../modules/services/power.nix
     ../modules/services/secrets.nix
     ../modules/programs/admin-tools.nix

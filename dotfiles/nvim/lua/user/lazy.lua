@@ -66,14 +66,6 @@ local PluginSpec = {
 
       -- Серверы установлены через Nix (systemPackages) — просто включаем
       vim.lsp.enable("lua_ls")
-      vim.lsp.config.nil_ls = {
-        settings = {
-          ["nil"] = {
-            autoArchive = true,
-          },
-        },
-      }
-      vim.lsp.enable("nil_ls")
       vim.lsp.enable("pyright")
       vim.lsp.enable("ruff")
       vim.lsp.enable("rust_analyzer")
@@ -159,10 +151,9 @@ local PluginSpec = {
     opts = {
       formatters_by_ft = {
         lua = { "stylua" },
-        vue = { "prettier" },
-        javascript = { "oxfmt", "prettier", stop_after_first = true },
-        typescript = { "oxfmt", "prettier", stop_after_first = true },
-        typescriptreact = { "oxfmt", "prettier", stop_after_first = true },
+        javascript = { "oxfmt" },
+        typescript = { "oxfmt" },
+        typescriptreact = { "oxfmt" },
         python = { "ruff_fix", "ruff_format" },
         go = { "gofmt" },
         nix = { "nixfmt" },

@@ -29,14 +29,28 @@
   };
 
   environment.systemPackages = with pkgs; [
-    (pkgs.runCommand "brave"
+    (runCommand "brave-wrapped"
       {
-        buildInputs = [ pkgs.makeWrapper ];
+        nativeBuildInputs = [ makeWrapper ];
         meta.mainProgram = "brave";
       } ''
-      mkdir -p $out/bin
-      makeWrapper ${pkgs.brave}/bin/brave $out/bin/brave \
-        --add-flags "--password-store=basic --disable-features=UseOzonePlatform --ozone-platform=wayland"
+      mkdir -p $out/bin $out/share/applications
+      makeWrapper ${brave}/bin/brave $out/bin/brave \
+        --add-flags "--password-store=basic --enable-features=UseOzonePlatform --ozone-platform=wayland"
+
+      for item in ${brave}/share/*; do
+        name=$(basename "$item")
+        if [ "$name" != "applications" ]; then
+          ln -s "$item" "$out/share/$name"
+        fi
+      done
+
+      for desktop in ${brave}/share/applications/*.desktop; do
+        outDesktop="$out/share/applications/$(basename "$desktop")"
+        cp --no-preserve=mode "$desktop" "$outDesktop"
+        substituteInPlace "$outDesktop" \
+          --replace-fail "${brave}/bin/brave" "$out/bin/brave"
+      done
     '')
   ];
 }

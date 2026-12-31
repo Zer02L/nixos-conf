@@ -42,6 +42,11 @@
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
 
     luciole.url = "github:noctalia-dev/luciole/cachix";
+
+    ncro = {
+      url = "github:manic-systems/ncro";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

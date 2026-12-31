@@ -33,6 +33,7 @@ let
       modules = [
         { nixpkgs.overlays = [ (import ../pkgs/default.nix) ]; }
         disko.nixosModules.disko
+        inputs.ncro.nixosModules.default
         ../hosts/${host}
       ];
     };
@@ -52,6 +53,7 @@ let
     nvidia = import ../modules/hardware/nvidia.nix;
     pipewire = import ../modules/services/pipewire.nix;
     zram = import ../modules/services/zram.nix;
+    ncro = import ../modules/services/ncro.nix;
     zapret2 = import ../modules/services/zapret2.nix;
     cloudflare-warp = import ../modules/services/cloudflare-warp.nix;
     amneziawg = import ../modules/services/amneziawg.nix;

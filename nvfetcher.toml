@@ -149,4 +149,19 @@ fetch.url = "https://github.com/rokartur/rscode/releases/download/v$ver/RSCode-$
 src.github = "PurpleSchool/purpleflow"
 fetch.url = "https://github.com/PurpleSchool/purpleflow/releases/download/$ver/PurpleFlow-$ver-amd64.deb"
 
+[blood]
+src.github = "anomalyco/blood"
+src.prefix = "v"
+fetch.url = "https://github.com/anomalyco/blood/releases/download/v$ver/blood-$ver-linux-x86_64.tar.gz"
+
+[bloodshot]
+src.github = "anomalyco/bloodshot"
+src.prefix = "v"
+fetch.url = "https://github.com/anomalyco/bloodshot/releases/download/v$ver/bloodshot-$ver-linux-x64.tar.gz"
+
+[fframes]
+src.github = "dmtrKovalenko/fframes"
+src.prefix = "v"
+fetch.url = "https://github.com/dmtrKovalenko/fframes/archive/refs/tags/v$ver.tar.gz"
+
 
